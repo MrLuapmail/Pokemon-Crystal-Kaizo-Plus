@@ -29,7 +29,7 @@ PlayersHouse2F_MapScripts:
 	special ToggleMaptileDecorations
 	endcallback
 
-	db 0, 0, 0 ; unused
+;	db 0, 0, 0 ; unused
 
 PlayersHouseDoll1Script::
 	describedecoration DECODESC_LEFT_DOLL
@@ -91,6 +91,7 @@ if DEF(_DEBUG)
 	; useful moves
 	loadmem wPartyMon1Moves+0, THUNDERBOLT
 	loadmem wPartyMon1Moves+1, ICE_BEAM
+	loadmem wPartyMon1Moves+2, FLAMETHROWER
 	loadmem wPartyMon1Moves+2, FLAMETHROWER
 	; overworld moves
 	loadmem wPartyMon1Moves+3, FLY

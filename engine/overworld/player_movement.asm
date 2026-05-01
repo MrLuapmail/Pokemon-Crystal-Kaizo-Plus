@@ -344,7 +344,10 @@ endc
 	jr z, .ensurewalk
 	ldh a, [hJoypadDown]
 	and B_BUTTON
-	cp B_BUTTON
+if DEF(_DEBUG)
+else
+	cp B_BUTTON	; Delete this line to Default Run, Press B to walk
+endc
 	jr nz, .ensurewalk
 	ld a, [wPlayerState]
 	cp PLAYER_RUN
