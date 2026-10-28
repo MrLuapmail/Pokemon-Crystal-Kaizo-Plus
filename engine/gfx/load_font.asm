@@ -70,8 +70,8 @@ LoadBattleFontsHPBar:
 	lb bc, BANK(FontBattleExtra), 12
 	call Get2bppViaHDMA
 	ld hl, vTiles2 tile $70
-	ld de, FontBattleExtra + 16 tiles ; "<DO>"
-	lb bc, BANK(FontBattleExtra), 3 ; "<DO>" to "『"
+	ld de, FontBattleExtra + 16 tiles ; "<BATTLE_%>"
+	lb bc, BANK(FontBattleExtra), 3 ; "<BATTLE_%>" to '『'
 	call Get2bppViaHDMA
 	call LoadFrame
 

@@ -40,7 +40,9 @@
 
 	charmap "<LV>",      $6e
 
-	charmap "<DO>",      $70 ; hiragana small do, unused
+	charmap "<DEX_LV>",  $5d
+	charmap "<DEX_LV_VRAM1>", $74
+	charmap "<BATTLE_%>", $70
 	charmap "◀",         $71
 	charmap "『",         $72 ; Japanese opening quote, unused
 	charmap "<ID>",      $73
