@@ -13,6 +13,19 @@ AUTO_INPUT EQU $ff
 	const DEXMODE_ABC
 	const DEXMODE_UNOWN
 
+; wPokedexColor
+	const_def
+	const DEXCOLOR_RED
+	const DEXCOLOR_BLUE
+	const DEXCOLOR_PURPLE
+	const DEXCOLOR_BROWN
+	const DEXCOLOR_GREEN
+	const DEXCOLOR_PINK
+	const DEXCOLOR_YELLOW
+	const DEXCOLOR_CYAN
+	const DEXCOLOR_GRAY
+	const DEXCOLOR_MEWTWO
+
 ; wMonType::
 	const_def
 	const PARTYMON   ; 0
@@ -30,7 +43,7 @@ GAME_TIMER_MOBILE_F EQU 7
 JOYPAD_DISABLE_MON_FAINT_F    EQU 6
 JOYPAD_DISABLE_SGB_TRANSFER_F EQU 7
 
-; wOptions1::
+; wOptions::
 TEXT_DELAY_MASK EQU %111
 	const_def 4
 	const NO_TEXT_SCROLL ; 4

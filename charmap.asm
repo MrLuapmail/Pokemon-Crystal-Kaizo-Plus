@@ -165,7 +165,7 @@
 	charmap "ä",         $bd
 	charmap "ö",         $be
 	charmap "ü",         $bf
-	
+
 	charmap "<FRZ1>",    $c0
 	charmap "<FRZ2>",    $c1
 	charmap "<SLP1>",    $c2
@@ -436,3 +436,16 @@
 pushc
 newcharmap ascii
 popc
+
+; Nayru Pokédex tiles (screen-local font)
+	charmap "<DEX_LV>", $5d
+	charmap "<DEX_LV_VRAM1>", $74
+	charmap "<DEX_⁂>", $64
+	charmap "<DEX_→>", $eb
+	charmap "<DEX_FEET>", $ce
+	charmap "<DEX_INCHES>", $cf
+	charmap ">", $bb
+	charmap "<", $bc
+	charmap "=", $bd
+	charmap "+", $be
+	charmap "<%>", $bf

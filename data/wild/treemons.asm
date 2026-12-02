@@ -1,4 +1,4 @@
-TreeMons:
+TreeMons::
 ; entries correspond to TREEMON_SET_* constants
 	table_width 2, TreeMons
 	dw TreeMonSet_City
@@ -8,6 +8,7 @@ TreeMons:
 	dw TreeMonSet_Kanto
 	dw TreeMonSet_Lake
 	dw TreeMonSet_Forest
+RockSmashMons::
 	dw TreeMonSet_Rock
 	assert_table_length NUM_TREEMON_SETS
 

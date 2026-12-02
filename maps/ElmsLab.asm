@@ -1015,6 +1015,10 @@ ElmAfterTheftText5:
 	line "true? Th-that's"
 	cont "incredible!"
 
+	para "The #DEX shows"
+	line "how #MON evolve"
+	cont "and learn moves."
+
 	para "He is superb at"
 	line "seeing the poten-"
 	cont "tial of people as"
@@ -1389,7 +1393,7 @@ AideText_GetPocketPCText:
 
 	para "It's a Pocket PC!"
 	done
-	
+
 AideText_PocketPCInfoText:
 	text "Use this to manage"
 	line "your party."
