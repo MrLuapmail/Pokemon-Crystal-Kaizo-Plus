@@ -3850,8 +3850,24 @@ TryToRunAwayFromBattle:
 
 	ld a, [wBattleMode]
 	dec a
-	jp nz, .cant_run_from_trainer
+if DEF(_DEBUG)
+	jr z, .wild_battle
 
+	; Debug trainer battles: RUN defeats the current enemy,
+	; then finishes the battle as a normal trainer victory.
+	xor a
+	ld [wEnemyMonHP], a
+	ld [wEnemyMonHP + 1], a
+	call FaintEnemyPokemon
+	call UpdateBattleStateAndExperienceAfterEnemyFaint
+	call WinTrainerBattle
+	scf
+	ret
+else
+	jp nz, .cant_run_from_trainer
+endc
+
+.wild_battle
 	ld a, [wEnemySubStatus5]
 	bit SUBSTATUS_CANT_RUN, a
 	jp nz, .cant_escape
@@ -6656,17 +6672,6 @@ CheckUnownLetter:
 	ret
 
 INCLUDE "data/wild/unlocked_unowns.asm"
-
-SwapBattlerLevels: ; unreferenced
-	push bc
-	ld a, [wBattleMonLevel]
-	ld b, a
-	ld a, [wEnemyMonLevel]
-	ld [wBattleMonLevel], a
-	ld a, b
-	ld [wEnemyMonLevel], a
-	pop bc
-	ret
 
 BattleWinSlideInEnemyTrainerFrontpic:
 	xor a

@@ -30,10 +30,7 @@ DEBUGROOMMENU_NUM_PAGES EQU const_value
 	const DEBUGROOMMENUITEM_BT_BUG_POKE  ; 14
 
 _DebugRoom:
-	ldh a, [hJoyDown]
-	and SELECT | START
-	cp SELECT | START
-	ret nz
+	; Enter directly from the debug ROM main menu.
 	ldh a, [hDebugRoomMenuPage]
 	push af
 	xor a
@@ -1210,7 +1207,7 @@ DebugRoom_SavePokemon:
 ;	call CloseWindow
 ;	ret
 
-.;full
+; .full
 ;	call CloseSRAM
 ;	ld hl, .BoxIsFullText
 ;	call MenuTextbox

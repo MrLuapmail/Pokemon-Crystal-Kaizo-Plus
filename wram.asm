@@ -1564,13 +1564,12 @@ wCreditsLYOverride:: db
 NEXTU
 ; pokedex
 wPrevDexEntryJumptableIndex:: db
-if DEF(_CRYSTAL11)
 wPrevDexEntryBackup:: db
+if DEF(_CRYSTAL11)
+wUnusedPokedexByte:: db
 else
-wPrevDexEntryBackup::
 wPokedexStatus:: db
 endc
-wUnusedPokedexByte:: db
 
 NEXTU
 ; pokegear

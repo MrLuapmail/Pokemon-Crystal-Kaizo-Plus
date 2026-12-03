@@ -95,7 +95,7 @@ InitPokedex:
 	ld [wJumptableIndex], a
 	ld [wPrevDexEntryJumptableIndex], a
 	ld [wPrevDexEntryBackup], a
-	ld [wUnusedPokedexByte], a
+	ld [wPokedexStatus], a
 
 	call Pokedex_CheckUnlockedUnownMode
 

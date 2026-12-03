@@ -30,6 +30,25 @@ DoPlayerMovement::
 	ret
 
 .TranslateIntoMovement:
+if DEF(_DEBUG)
+	ld a, [wCurInput]
+	and A_BUTTON
+	jr z, .regular_move
+	ld a, [wCurInput]
+	and D_PAD
+	jr z, .regular_move
+	call .GetAction
+	ld a, [wWalkingTile]
+	cp -1
+	ld a, STEP_BACK_LEDGE
+	jr z, .hopback
+	ld a, STEP_BIKE
+.hopback
+	call .DoStep
+	scf
+	ret
+.regular_move
+endc
 	ld a, [wPlayerState]
 	cp PLAYER_NORMAL
 	jr z, .Normal
@@ -744,7 +763,9 @@ ENDM
 	ret nz
 	ldh a, [hJoypadDown]
 	and B_BUTTON
+if !DEF(_DEBUG)
 	cp B_BUTTON
+endc
 	ret
 .CheckWalkable:
 ; Return 0 if tile a is land. Otherwise, return carry.

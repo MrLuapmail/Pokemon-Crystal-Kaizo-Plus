@@ -91,6 +91,11 @@ _CheckTrainerBattle::
 	ret
 
 .startbattle
+if DEF(_DEBUG)
+	ldh a, [hJoypadDown]
+	and A_BUTTON
+	jr nz, .next ; ignore trainers
+endc
 	pop de
 	pop af
 	ldh [hLastTalked], a
