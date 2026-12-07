@@ -272,96 +272,138 @@ ItemSwitch_BackwardsCopyBytes:
 	ret
 
 SortItemsInBag:
-; Save the current Menu Cursor Position to restore after sorting
-	ld a, [wScrollingMenuCursorPosition]
-	push af
-
-; Store current checking item index in B
-	ld b, 0
-.outerLoop
-; Checks if the current item at index B is "CANCEL" (stored as $FF in WRAM)
-	ld a, b
-	push bc
-	call ItemSwitch_GetNthItem
-	ld a, [hl]
-	inc a
-	pop bc
-	jr z, .done
-.innerLoop
-; Gets the current item in the list at index B
-	ld a, b
-	call GetSortingItemIndex
-	ld c, a
-; Check if the Item ID is "CANCEL", i.e. $FF 
-; If it's the case, jump to .done since there's nothing else to sort
-	inc a
-	jr z, .done
-
-; Get next item in the list at index A (B+1)
-	ld a, b
-	inc a
-	call GetSortingItemIndex
-
-; Check again if the Item ID is "CANCEL", i.e. $FF
-; If it's the case, jump to .done since there's nothing else to sort
-	inc a
-	jr z, .done
-
-; Item ID isn't "CANCEL", so we continue
+; Select the pocket and its item record size.
+	ld c, 2
+	ld a, [wCurPocket]
+	cp ITEM_POCKET
+	jr z, .items
+	cp BALL_POCKET
+	jr z, .balls
+	cp KEY_ITEM_POCKET
+	jr z, .key_items
+	cp BERRY_POCKET
+	ret nz
+	ld hl, wNumBerries
+	ld a, MAX_BERRIES
+	jr .sort
+.items
+	ld hl, wNumItems
+	ld a, MAX_ITEMS
+	jr .sort
+.balls
+	ld hl, wNumBalls
+	ld a, MAX_BALLS
+	jr .sort
+.key_items
+	ld c, 1
+	ld hl, wNumKeyItems
+	ld a, MAX_KEY_ITEMS
+.sort
+; Reject invalid counts and leave the terminator untouched.
+	cp [hl]
+	ret c
+	ld a, [hli]
+	cp 2
+	ret c
 	dec a
-; Check if A is before or after C in the ItemNameOrder table
-	cp c
-	jr nc, .sortingOK
-
-; Swap items
-	push bc
-	ld a, b
-	ld [wScrollingMenuCursorPosition], a
-	call SwitchItemsInBag
-	ld [wScrollingMenuCursorPosition], a
-	call SwitchItemsInBag
-	pop bc
-
-; Check if list index B is 0, if not, it means the item might be able to move one slot up in the list
-	ld a, b
-	and a
-	jr z, .innerLoop
-
-	dec b
-	jr .innerLoop
-.sortingOK
-	inc b
-	jr .outerLoop
-.done
-; Sorting complete, restore Cursor Menu Position and return
-	pop af
-	ld [wScrollingMenuCursorPosition], a
-	ret 
-
-; @param a: Item index
-; @return a: Index in name_order.asm
-; @clobbers hl
-GetSortingItemIndex:
-	push bc
-	call ItemSwitch_GetNthItem
-; Check if the item is "CANCEL", if so, skip to .done
-	ld a, [hl]
 	ld b, a
-	inc a
-	jr z, .done
-	ld c, [hl]
+	push hl
+	push bc
+	inc b
+.check_end
+	ld a, [hl]
+	cp -1
+	jr z, .invalid
+	inc hl
+	bit 1, c
+	jr z, .check_next
+	inc hl
+.check_next
+	dec b
+	jr nz, .check_end
+	ld a, [hl]
+	pop bc
+	pop hl
+	cp -1
+	ret nz
+
+; Sort adjacent records, preserving quantities and the item count.
+.pass
+	push bc
+	push hl
+.loop
+	ld a, [hl]
+	call GetSortingItemIndex
+	ld d, a
+	push hl
+	inc hl
+	bit 1, c
+	jr z, .next_item
+	inc hl
+.next_item
+	ld a, [hl]
+	call GetSortingItemIndex
+	cp d
+	jr nc, .ordered
+
+	pop de
+	push hl
+	push bc
+	ld a, [de]
+	ld b, [hl]
+	ld [hl], a
+	ld a, b
+	ld [de], a
+	bit 1, c
+	jr z, .swapped
+	inc de
+	inc hl
+	ld a, [de]
+	ld b, [hl]
+	ld [hl], a
+	ld a, b
+	ld [de], a
+.swapped
+	pop bc
+	pop hl
+	jr .advance
+.ordered
+	pop de
+.advance
+	dec b
+	jr nz, .loop
+	pop hl
+	pop bc
+	dec b
+	jr nz, .pass
+	ret
+.invalid
+	pop bc
+	pop hl
+	ret
+
+GetSortingItemIndex:
+; Return the sort index of item a. Unlisted items sort last.
+	push hl
+	push bc
+	ld c, a
 	ld b, 0
 	ld hl, ItemNameOrder
-.lookupLoop
+.loop
 	ld a, [hli]
-	cp a, c
+	cp -1
+	jr z, .not_found
+	cp c
 	jr z, .done
 	inc b
-	jr .lookupLoop
+	jr .loop
+.not_found
+	ld b, $fe
 .done
 	ld a, b
 	pop bc
-	ret 
+	pop hl
+	ret
 
 INCLUDE "data/items/sorting_order.asm"
 

@@ -512,15 +512,7 @@ GetSpeciesIcon:
 	ld a, e
 	call GetIconGFX
 
-	; Edit the OBJ 0 palette so that the flying Pokémon has the right colors.
-	ld a, MON_DVS
-	call GetPartyParamLocation
-	call GetMenuMonIconPalette
-	add a
-	add a
-	add a
-	ld e, a
-	farcall SetFirstOBJPalette
+	farcall InitPartyMenuOBPals
 	ret
 
 FlyFunction_GetMonIcon:

@@ -47,6 +47,9 @@ PlaceMenuItemQuantity:
 	ret
 
 PlaceItemInBagQuantity:
+	ld a, [wMenuSelection]
+	cp -1
+	jr z, ClearItemInBagQuantitysBox
 	; Place a text box of size 1x8 at 0, 0.
 	hlcoord 0, 0
 	ld b, 1
@@ -56,36 +59,21 @@ PlaceItemInBagQuantity:
 	ld de, .InPackString
 	call PlaceString
 
-	ld a, [wMenuSelection]
-	cp -1
-	jr z, .no_selection
-
 	hlcoord 6, 1
-	ld [hl], '×'
+	ld [hl], "×"
 	inc hl
 	ld de, wMenuSelectionQuantity
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
 	call PrintNum
 	ret
 
-.no_selection
-	jr ClearItemInBagQuantitysBox
-
 .InPackString:
 	db "PACK@"
 
 ClearItemInBagQuantitysBox:
 	hlcoord 0, 0
-	ld b, 3
-	ld c, 9
-	call ClearBox
-	hlcoord 1, 1
-	ld de, .BlankString
-	call PlaceString
-	ret
-
-.BlankString:
-	db "@"
+	lb bc, 3, 10
+	jp ClearBox
 
 PlaceMoneyTopRight:
 	ld hl, MoneyTopRightMenuHeader

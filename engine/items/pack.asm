@@ -1368,7 +1368,7 @@ Pack_InterpretJoypad:
 	and SELECT
 	jr nz, .select
 	ld a, [hl]
-	and PAD_START
+	and START
 	jr nz, .start
 	scf
 	ret

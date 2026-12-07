@@ -353,7 +353,11 @@ PCGiveItem:
 SwapPartyItem:
 	ld a, [wPartyCount]
 	cp 2
-	jr c, .DontSwap
+	jp c, .DontSwap
+	call GetPartyItemLocation
+	ld d, [hl]
+	farcall ItemIsMail
+	jp c, .CannotSwapMail
 	ld a, [wCurPartyMon]
 	inc a
 	ld [wSwitchMon], a
@@ -362,19 +366,26 @@ SwapPartyItem:
 	ld a, 4
 	ld [wPartyMenuActionText], a
 	farcall WritePartyMenuTilemap
-	farcall PlacePartyMenuText
+	farcall PrintPartyMenuText
 	hlcoord 0, 1
 	ld bc, 20 * 2
 	ld a, [wSwitchMon]
 	dec a
 	call AddNTimes
-	ld [hl], '▷'
+	ld [hl], "▷"
 	call WaitBGMap
-	call SetDefaultBGPAndOBP
+	call SetPalettes
 	call DelayFrame
 	farcall PartyMenuSelect
 	bit 1, b
 	jr c, .DontSwap
+	ld a, [wCurPartySpecies]
+	cp EGG
+	jr z, .DontSwap
+	call GetPartyItemLocation
+	ld d, [hl]
+	farcall ItemIsMail
+	jr c, .CannotSwapMail
 	; wSwitchMon contains first selected pkmn
 	; wCurPartyMon contains second selected pkmn
 	; getting pkmn2 item and putting into stack item addr + item id
@@ -398,6 +409,9 @@ SwapPartyItem:
 	xor a
 	ld [wPartyMenuActionText], a
 	jp CancelPokemonAction
+.CannotSwapMail
+	ld hl, PokemonRemoveMailText
+	call MenuTextboxBackup
 .DontSwap
 	xor a
 	ld [wPartyMenuActionText], a
@@ -1162,6 +1176,25 @@ MoveScreenLoop:
 	jp .moving_move
 
 .place_move
+	call .IsActiveBattleMon
+	jr nz, .swap_party_moves
+	ld a, [wPlayerSubStatus5]
+	bit SUBSTATUS_TRANSFORMED, a
+	jp nz, .swap_moves
+	ld hl, wPartyMon1Moves
+	ld a, [wCurPartyMon]
+	call GetPartyLocation
+	ld de, wBattleMonMoves
+	ld b, NUM_MOVES
+.compare_moves
+	ld a, [de]
+	cp [hl]
+	jp nz, .swap_moves
+	inc de
+	inc hl
+	dec b
+	jr nz, .compare_moves
+.swap_party_moves
 	ld hl, wPartyMon1Moves
 	ld bc, PARTYMON_STRUCT_LENGTH
 	ld a, [wCurPartyMon]
@@ -1172,18 +1205,35 @@ MoveScreenLoop:
 	ld bc, wPartyMon1PP - wPartyMon1Moves
 	add hl, bc
 	call .copy_move
-	ld a, [wBattleMode]
-	jr z, .swap_moves
+	call .IsActiveBattleMon
+	jr nz, .swap_moves
 	ld hl, wBattleMonMoves
-	ld bc, wBattleMonStructEnd - wBattleMon
-	ld a, [wCurPartyMon]
-	call AddNTimes
-	push hl
 	call .copy_move
-	pop hl
-	ld bc, wBattleMonPP - wBattleMonMoves
-	add hl, bc
+	ld hl, wBattleMonPP
 	call .copy_move
+
+	ld hl, wPlayerDisableCount
+	ld a, [hl]
+	swap a
+	and $f
+	ld b, a
+	ld a, [wMenuCursorY]
+	cp b
+	jr nz, .check_other_slot
+	ld a, [wSwappingMove]
+	jr .set_disabled_slot
+.check_other_slot
+	ld a, [wSwappingMove]
+	cp b
+	jr nz, .swap_moves
+	ld a, [wMenuCursorY]
+.set_disabled_slot
+	swap a
+	ld b, a
+	ld a, [hl]
+	and $f
+	or b
+	ld [hl], a
 
 .swap_moves
 	ld de, SFX_SWITCH_POKEMON
@@ -1199,6 +1249,18 @@ MoveScreenLoop:
 	lb bc, 1, 9
 	call ClearBox
 	jp .loop
+
+.IsActiveBattleMon
+	ld a, [wBattleMode]
+	and a
+	jr z, .not_active
+	ld a, [wCurBattleMon]
+	ld hl, wCurPartyMon
+	cp [hl]
+	ret
+.not_active
+	or 1
+	ret
 
 .copy_move
 	push hl
@@ -1398,7 +1460,7 @@ PlaceMoveData:
 
 .printed_category
 	hlcoord 10, 13
-	ld [hl], '/'
+	ld [hl], "/"
 	call PlaceString
 
 ; Print move effect chance
@@ -1475,9 +1537,8 @@ PlaceMoveData:
 	ldh [hBGMapMode], a
 	ret
 
-; This converts values out of 256 into a value
-; out of 100. It achieves this by multiplying
-; the value by 100 and dividing it by 256.
+; Convert a value from 0 to 255 to a percentage
+; from 0 to 100, rounded to the nearest integer.
 BattleMoveInfoConvertAccuracy:
 	ld a, [wBuffer1]
 	call ConvertPercentages
@@ -1512,7 +1573,7 @@ ConvertPercentages:
 	add a, l
 	ld l, a
 	adc h
-	sbc l
+	sub l
 	ld h, a
 
 	; Multiply the value of the "hl" register by
@@ -1520,14 +1581,15 @@ ConvertPercentages:
 	add hl, hl
 	add hl, hl
 
-	; Set the "l" register to 0.5, otherwise the rounded
-	; value may be lower than expected. Round the
-	; high byte to nearest and drop the low byte.
-	ld l, 0.5
-	sla l
-	sbc a
-	and 1
+	; Divide by 255 and round to the nearest integer.
+	ld a, l
+	add a, $80
+	jr nc, .no_carry
+	inc h
+.no_carry
 	add a, h
+	ld a, h
+	adc 0
 	ret
 
 ; UI elements

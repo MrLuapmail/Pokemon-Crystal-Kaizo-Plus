@@ -496,7 +496,7 @@ UpdateFrame:
 	ld d, 0
 	hlcoord 16, 15 ; where on the screen the number is drawn
 	inc hl
-	ld a, ' '
+	ld a, " "
 	ld [hld], a
 	lb bc, PRINTNUM_LEFTALIGN, 2
 	call PrintNumFromReg

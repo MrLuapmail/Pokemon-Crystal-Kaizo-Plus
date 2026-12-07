@@ -294,8 +294,6 @@ endc
 	jr nc, .ice
 
 ; Downhill riding is slower when not moving down.
-        call .RunCheck
-	jr z, .fast
 	call .BikeCheck
 	jr nz, .HandleWalkAndRun
 
@@ -778,16 +776,6 @@ ENDM
 	cp PLAYER_BIKE
 	ret z
 	cp PLAYER_SKATE
-	ret
-.RunCheck:
-	ld a, [wPlayerState]
-	cp PLAYER_NORMAL
-	ret nz
-	ldh a, [hJoypadDown]
-	and B_BUTTON
-if !DEF(_DEBUG)
-	cp B_BUTTON
-endc
 	ret
 .CheckWalkable:
 ; Return 0 if tile a is land. Otherwise, return carry.

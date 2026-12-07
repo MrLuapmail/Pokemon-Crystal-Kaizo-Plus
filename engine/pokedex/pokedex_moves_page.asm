@@ -152,17 +152,9 @@ Pokedex_Print_NextLvlMoves:
 	and a
 	jr z, .FoundEnd
 	push hl
-	ld [wTextDecimalByte], a
 	hlcoord 2, 9
 	call DexEntry_adjusthlcoord
-	ld [hl], "<DEX_LV>"
-	hlcoord 3, 9
-	call DexEntry_adjusthlcoord
-	ld de, wTextDecimalByte
-	push bc
-	lb bc, PRINTNUM_LEFTALIGN | 1, 3
-	call PrintNum
-	pop bc
+	call Pokedex_PrintMoveLevel
 	pop hl
 	inc hl
 	push hl
@@ -252,15 +244,10 @@ Pokedex_PrintFieldMoves:
 	jr nz, .tm_or_hm
 .printlvlupmove
 	push bc
-	hlcoord 3, 9
+	hlcoord 2, 9
 	call DexEntry_adjusthlcoord
-	ld [hl], "<DEX_LV>"
-	inc hl
-	lb bc, PRINTNUM_LEFTALIGN | 1, 2
 	ld a, e
-	ld [wTextDecimalByte], a
-	ld de, wTextDecimalByte
-	call PrintNum
+	call Pokedex_PrintMoveLevel
 	pop bc
 	jr .inc_line_count
 .tm_or_hm
@@ -315,15 +302,10 @@ Pokedex_PrintFieldMoves:
 	; we're print number regardless
 	push bc
 	push de
-	hlcoord 3, 9
+	hlcoord 2, 9
 	call DexEntry_adjusthlcoord
-	ld [hl], "<DEX_LV>"
-	inc hl
-	lb bc, PRINTNUM_LEFTALIGN | 1, 2
 	ld a, e
-	ld [wTextDecimalByte], a
-	ld de, wTextDecimalByte
-	call PrintNum
+	call Pokedex_PrintMoveLevel
 	pop de
 	pop bc
 
@@ -352,6 +334,52 @@ Pokedex_PrintFieldMoves:
 	jp .tm_or_hm
 	; a needs to be the TM/HM/MT item id
 	; do not increment index, so it will print both on next page
+
+Pokedex_PrintMoveLevel:
+; Print level a at hl, without leading zeroes.
+	ld [hl], "<DEX_LV>"
+	inc hl
+	push bc
+	ld b, "0"
+.hundreds
+	cp 100
+	jr c, .hundreds_done
+	sub 100
+	inc b
+	jr .hundreds
+.hundreds_done
+	ld c, a
+	ld a, b
+	cp "0"
+	jr z, .no_hundreds
+	ld [hli], a
+.no_hundreds
+	ld a, c
+	ld c, b
+	ld b, "0"
+.tens
+	cp 10
+	jr c, .tens_done
+	sub 10
+	inc b
+	jr .tens
+.tens_done
+	push af
+	ld a, b
+	cp "0"
+	jr nz, .print_tens
+	ld a, c
+	cp "0"
+	jr z, .ones
+	ld a, b
+.print_tens
+	ld [hli], a
+.ones
+	pop af
+	add "0"
+	ld [hl], a
+	pop bc
+	ret
 
 Pokedex_anymoreFieldMoves:
 	ld a, NUM_FIELD_MOVES - 1

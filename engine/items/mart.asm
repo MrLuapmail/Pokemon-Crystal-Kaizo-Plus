@@ -441,7 +441,9 @@ BuyMenuLoop:
 	ld [wMenuScrollPositionBackup], a
 	ld a, [wMenuCursorY]
 	ld [wMenuCursorPositionBackup], a
+	farcall ClearItemInBagQuantitysBox
 	call SpeechTextbox
+	call WaitBGMap
 	ld a, [wMenuJoypad]
 	cp B_BUTTON
 	jr z, .set_carry
@@ -499,6 +501,8 @@ BuyMenuLoop:
 	ret
 
 StandardMartAskPurchaseQuantity:
+	ld a, MAX_ITEM_STACK
+	ld [wItemQuantity], a
 	ld a, MARTTEXT_HOW_MANY
 	call LoadBuyMenuText
 	farcall SelectQuantityToBuy
@@ -556,6 +560,8 @@ RooftopSaleAskPurchaseQuantity:
 	ld a, MARTTEXT_HOW_MANY
 	call LoadBuyMenuText
 	call .GetSalePrice
+	ld a, MAX_ITEM_STACK
+	ld [wItemQuantity], a
 	farcall RooftopSale_SelectQuantityToBuy
 	call ExitMenu
 	ret
@@ -621,6 +627,9 @@ MenuHeader_Buy:
 
 MartPlaceInBagQuantity:
 	farcall UpdateItemDescription
+	ld a, [wMenuSelection]
+	cp -1
+	jr z, .ClearItemInBagQuantitysBox
 	farcall CheckItemPocket
 	ld a, [wItemAttributeValue]
 	cp ITEM
@@ -638,7 +647,10 @@ MartPlaceInBagQuantity:
 
 .get_tmhm_pocket
 	ld a, [wCurItem]
-	sub TM01
+	ld c, a
+	farcall GetTMHMNumber
+	ld a, c
+	dec a
 	cp NUM_TMS + NUM_HMS
 	jr nc, .ClearItemInBagQuantitysBox
 	ld c, a
