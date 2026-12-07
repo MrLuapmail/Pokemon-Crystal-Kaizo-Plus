@@ -107,6 +107,12 @@ BillsPC_LoadUI:
 	ld bc, 4 tiles
 	call ByteFill
 
+	; Blank the VRAM bank 1 tile used for box backgrounds.
+	ld hl, vTiles5 tile $7f
+	ld de, wBillsPC_Blank2bppTiles
+	lb bc, BANK(wBillsPC_Blank2bppTiles), 1
+	call BillsPC_Get2bpp
+
 	; Load cursor tiles.
 	ld de, BillsPC_CursorGFX
 	ld hl, vTiles3 tile $04
@@ -326,8 +332,11 @@ UseBillsPC:
 	call ManageBoxes
 
 	; Finished with storage system. Cleanup
-	call ClearTilemap
-	jp ClearPalettes
+	ld hl, rIE
+	res LCD_STAT, [hl]
+	call ClearPalettes
+	call ClearSprites
+	jp ClearTilemap
 
 .Box:
 ; Draws a box with tiles and attributes
@@ -3441,7 +3450,8 @@ BillsPC_RestoreUI:
 	call ClearSprites
 	newfarcall ClearSpriteAnims
 
-	; This needs to be done in case a frontpic anim overwrote data here.
+	call BillsPC_LoadUI
+
 	ld a, 1
 	ldh [rVBK], a
 
@@ -3450,8 +3460,6 @@ BillsPC_RestoreUI:
 
 	xor a
 	ldh [rVBK], a
-
-	call BillsPC_LoadUI
 
 	; Fixes cursor palettes.
 	ld a, [wBillsPC_CursorMode]

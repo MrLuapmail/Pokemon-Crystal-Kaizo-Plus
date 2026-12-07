@@ -303,6 +303,14 @@ PokeBallEffect:
 	srl b
 	rr c
 
+	ld a, d
+	and a
+	jr z, .check_cur_low
+	srl d
+	rr e
+	srl b
+	rr c
+.check_cur_low
 	ld a, c
 	and a
 	jr nz, .okay_1

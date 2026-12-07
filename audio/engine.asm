@@ -206,6 +206,24 @@ _UpdateSound::
 	ldh [rNR50], a
 	; write SO on/off to hardware register
 	ld a, [wSoundOutput]
+	ld hl, wOptions2
+	bit STEREO_FIXED_PANNING_F, [hl]
+	jr z, .output
+	ld hl, wOptions
+	bit STEREO, [hl]
+	jr z, .output
+	; Route each enabled channel to its assigned ear.
+	ld b, a
+	swap a
+	or b
+	ld hl, wOptions2
+	bit STEREO_WIDE_F, [hl]
+	jr nz, .stereo3
+	and AUDTERM_1_RIGHT | AUDTERM_2_LEFT | AUDTERM_3_RIGHT | AUDTERM_3_LEFT | AUDTERM_4_RIGHT | AUDTERM_4_LEFT
+	jr .output
+.stereo3
+	and AUDTERM_1_RIGHT | AUDTERM_2_LEFT | AUDTERM_3_RIGHT | AUDTERM_4_LEFT
+.output
 	ldh [rNR51], a
 	ret
 

@@ -85,6 +85,9 @@ GBPRINTER_DARKEST  EQU $7f
 ; wOptions2::
 	const_def
 	const MENU_ACCOUNT ; 0
+	const STEREO_WIDE_F ; 1
+	const STEREO_FIXED_PANNING_F    ; 2
+DEF STEREO_ROUTING_MASK EQU (1 << STEREO_WIDE_F) | (1 << STEREO_FIXED_PANNING_F)
 
 ; wWalkingDirection::
 	const_def -1
