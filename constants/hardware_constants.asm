@@ -99,6 +99,14 @@ rNR43       EQU $ff22 ; Channel 4 Polynomial Counter (R/W)
 rNR44       EQU $ff23 ; Channel 4 Counter/consecutive; Inital (R/W)
 rNR50       EQU $ff24 ; Channel control / ON-OFF / Volume (R/W)
 rNR51       EQU $ff25 ; Selection of Sound output terminal (R/W)
+AUDTERM_1_RIGHT EQU 1 << 0
+AUDTERM_2_RIGHT EQU 1 << 1
+AUDTERM_3_RIGHT EQU 1 << 2
+AUDTERM_4_RIGHT EQU 1 << 3
+AUDTERM_1_LEFT  EQU 1 << 4
+AUDTERM_2_LEFT  EQU 1 << 5
+AUDTERM_3_LEFT  EQU 1 << 6
+AUDTERM_4_LEFT  EQU 1 << 7
 rNR52       EQU $ff26 ; Sound on/off
 rWave_0     EQU $ff30
 rWave_1     EQU $ff31

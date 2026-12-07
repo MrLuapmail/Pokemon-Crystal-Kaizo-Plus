@@ -152,6 +152,9 @@ _ResetWRAM:
 	ld hl, wNumBalls
 	call .InitList
 
+	ld hl, wNumBerries
+	call .InitList
+
 	ld hl, wNumPCItems
 	call .InitList
 
@@ -599,6 +602,7 @@ OakSpeech:
 	call RotateFourPalettesLeft
 	call ClearTilemap
 
+if !DEF(_DEBUG)
 	ld de, MUSIC_ROUTE_30
 	call PlayMusic
 
@@ -654,6 +658,7 @@ OakSpeech:
 
 	ld hl, OakText5
 	call PrintText
+endc
 	call RotateThreePalettesRight
 	call ClearTilemap
 
@@ -668,8 +673,10 @@ OakSpeech:
 	ld hl, OakText6
 	call PrintText
 	call NamePlayer
+if !DEF(_DEBUG)
 	ld hl, OakText7
 	call PrintText
+endc
 	ret
 
 OakText1:

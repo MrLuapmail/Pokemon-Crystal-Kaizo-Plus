@@ -13,6 +13,19 @@ AUTO_INPUT EQU $ff
 	const DEXMODE_ABC
 	const DEXMODE_UNOWN
 
+; wPokedexColor
+	const_def
+	const DEXCOLOR_RED
+	const DEXCOLOR_BLUE
+	const DEXCOLOR_PURPLE
+	const DEXCOLOR_BROWN
+	const DEXCOLOR_GREEN
+	const DEXCOLOR_PINK
+	const DEXCOLOR_YELLOW
+	const DEXCOLOR_CYAN
+	const DEXCOLOR_GRAY
+	const DEXCOLOR_MEWTWO
+
 ; wMonType::
 	const_def
 	const PARTYMON   ; 0
@@ -30,7 +43,7 @@ GAME_TIMER_MOBILE_F EQU 7
 JOYPAD_DISABLE_MON_FAINT_F    EQU 6
 JOYPAD_DISABLE_SGB_TRANSFER_F EQU 7
 
-; wOptions1::
+; wOptions::
 TEXT_DELAY_MASK EQU %111
 	const_def 4
 	const NO_TEXT_SCROLL ; 4
@@ -38,6 +51,7 @@ TEXT_DELAY_MASK EQU %111
 	const BATTLE_SHIFT   ; 6
 	const BATTLE_SCENE   ; 7
 
+TEXT_DELAY_NONE EQU %000 ; 0
 TEXT_DELAY_FAST EQU %001 ; 1
 TEXT_DELAY_MED  EQU %011 ; 3
 TEXT_DELAY_SLOW EQU %101 ; 5
@@ -52,6 +66,8 @@ TEXT_DELAY_SLOW EQU %101 ; 5
 	const FRAME_6 ; 5
 	const FRAME_7 ; 6
 	const FRAME_8 ; 7
+	const FRAME_9 ; 8
+	const FRAME_10 ; 9
 NUM_FRAMES EQU const_value
 
 ; wTextboxFlags::
@@ -69,6 +85,9 @@ GBPRINTER_DARKEST  EQU $7f
 ; wOptions2::
 	const_def
 	const MENU_ACCOUNT ; 0
+	const STEREO_WIDE_F ; 1
+	const STEREO_FIXED_PANNING_F    ; 2
+DEF STEREO_ROUTING_MASK EQU (1 << STEREO_WIDE_F) | (1 << STEREO_FIXED_PANNING_F)
 
 ; wWalkingDirection::
 	const_def -1
@@ -259,6 +278,7 @@ PLAYER_BIKE      EQU 1
 PLAYER_SKATE     EQU 2
 PLAYER_SURF      EQU 4
 PLAYER_SURF_PIKA EQU 8
+PLAYER_RUN       EQU 16
 
 ; wCelebiEvent::
 CELEBIEVENT_FOREST_IS_RESTLESS_F EQU 2

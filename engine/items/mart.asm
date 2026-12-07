@@ -441,7 +441,9 @@ BuyMenuLoop:
 	ld [wMenuScrollPositionBackup], a
 	ld a, [wMenuCursorY]
 	ld [wMenuCursorPositionBackup], a
+	farcall ClearItemInBagQuantitysBox
 	call SpeechTextbox
+	call WaitBGMap
 	ld a, [wMenuJoypad]
 	cp B_BUTTON
 	jr z, .set_carry
@@ -601,9 +603,9 @@ MenuHeader_Buy:
 	db 4, 8 ; rows, columns
 	db SCROLLINGMENU_ITEMS_NORMAL ; item format
 	dbw 0, wCurMartCount
-	dba PlaceMenuItemName
+	dba PlaceMartMenuItemName
 	dba .PrintBCDPrices
-	dba UpdateItemDescription
+	dba MartPlaceInBagQuantity
 
 .PrintBCDPrices:
 	ld a, [wScrollingMenuCursorPosition]
@@ -621,6 +623,83 @@ MenuHeader_Buy:
 	add hl, bc
 	ld c, PRINTNUM_LEADINGZEROS | PRINTNUM_MONEY | 3
 	call PrintBCDNumber
+	ret
+
+MartPlaceInBagQuantity:
+	farcall UpdateItemDescription
+	ld a, [wMenuSelection]
+	cp -1
+	jr z, .ClearItemInBagQuantitysBox
+	farcall CheckItemPocket
+	ld a, [wItemAttributeValue]
+	cp ITEM
+	jr z, .get_item_pocket
+	cp BALL
+	jr z, .get_ball_pocket
+	cp BERRIES
+	jr z, .get_berry_pocket
+	cp TM_HM
+	jr z, .get_tmhm_pocket
+
+.ClearItemInBagQuantitysBox
+	farcall ClearItemInBagQuantitysBox
+	ret
+
+.get_tmhm_pocket
+	ld a, [wCurItem]
+	ld c, a
+	farcall GetTMHMNumber
+	ld a, c
+	dec a
+	cp NUM_TMS + NUM_HMS
+	jr nc, .ClearItemInBagQuantitysBox
+	ld c, a
+	ld b, 0
+	ld hl, wTMsHMs
+	add hl, bc
+	ld b, [hl]
+	jr .done
+
+.get_item_pocket
+	ld hl, wNumItems
+	jr .check_bag
+
+.get_ball_pocket
+	ld hl, wNumBalls
+	jr .check_bag
+
+.get_berry_pocket
+	ld hl, wNumBerries
+	; fallthrough
+.check_bag
+	ld a, [wCurItem]
+	ld c, a
+	ld b, $0
+.loop
+	inc hl
+	ld a, [hli]
+	cp -1
+	jr z, .done
+	cp c
+	jr nz, .loop
+	ld a, [hl]
+	add b
+	ld b, a
+	jr nc, .loop
+	ld b, -1
+
+.done
+	ld a, b
+	sub 99
+	jr c, .done2
+	ld b, 99
+
+.done2
+	ld a, b
+	ld [wMenuSelectionQuantity], a
+	and a
+
+	farcall PlaceItemInBagQuantity
 	ret
 
 HerbShopLadyIntroText:

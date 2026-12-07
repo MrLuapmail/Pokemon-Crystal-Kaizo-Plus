@@ -108,6 +108,7 @@ GetOptionPointer:
 	const OPT_TEXT_SPEED_FAST ; 0
 	const OPT_TEXT_SPEED_MED  ; 1
 	const OPT_TEXT_SPEED_SLOW ; 2
+	const OPT_TEXT_SPEED_NONE ; 3
 
 Options_TextSpeed:
 	call GetTextSpeed
@@ -117,7 +118,7 @@ Options_TextSpeed:
 	bit D_RIGHT_F, a
 	jr z, .NonePressed
 	ld a, c ; right pressed
-	cp OPT_TEXT_SPEED_SLOW
+	cp OPT_TEXT_SPEED_NONE
 	jr c, .Increase
 	ld c, OPT_TEXT_SPEED_FAST - 1
 
@@ -130,7 +131,7 @@ Options_TextSpeed:
 	ld a, c
 	and a
 	jr nz, .Decrease
-	ld c, OPT_TEXT_SPEED_SLOW + 1
+	ld c, OPT_TEXT_SPEED_NONE + 1
 
 .Decrease:
 	dec c
@@ -161,10 +162,12 @@ Options_TextSpeed:
 	dw .Fast
 	dw .Mid
 	dw .Slow
+	dw .None
 
 .Fast: db "FAST@"
 .Mid:  db "MID @"
 .Slow: db "SLOW@"
+.None: db "INST@"
 
 GetTextSpeed:
 ; converts TEXT_DELAY_* value in a to OPT_TEXT_SPEED_* value in c,
@@ -175,6 +178,8 @@ GetTextSpeed:
 	jr z, .slow
 	cp TEXT_DELAY_FAST
 	jr z, .fast
+	cp TEXT_DELAY_NONE
+	jr z, .none
 	; none of the above
 	ld c, OPT_TEXT_SPEED_MED
 	lb de, TEXT_DELAY_FAST, TEXT_DELAY_SLOW
@@ -182,12 +187,17 @@ GetTextSpeed:
 
 .slow
 	ld c, OPT_TEXT_SPEED_SLOW
-	lb de, TEXT_DELAY_MED, TEXT_DELAY_FAST
+	lb de, TEXT_DELAY_MED, TEXT_DELAY_NONE
 	ret
 
 .fast
 	ld c, OPT_TEXT_SPEED_FAST
-	lb de, TEXT_DELAY_SLOW, TEXT_DELAY_MED
+	lb de, TEXT_DELAY_NONE, TEXT_DELAY_MED
+	ret
+
+.none
+	ld c, OPT_TEXT_SPEED_NONE
+	lb de, TEXT_DELAY_SLOW, TEXT_DELAY_FAST
 	ret
 
 Options_BattleScene:
@@ -268,49 +278,79 @@ Options_BattleStyle:
 .Set:   db "SET  @"
 
 Options_Sound:
-	ld hl, wOptions
+	ld c, 0
+	ld a, [wOptions]
+	bit STEREO, a
+	jr z, .CheckInput
+	inc c
+	ld a, [wOptions2]
+	and STEREO_ROUTING_MASK
+	srl a
+	cp 2
+	jr c, .CheckInput
+	ld c, a
+
+.CheckInput:
 	ldh a, [hJoyPressed]
 	bit D_LEFT_F, a
 	jr nz, .LeftPressed
 	bit D_RIGHT_F, a
-	jr z, .NonePressed
-	bit STEREO, [hl]
-	jr nz, .SetMono
-	jr .SetStereo
+	jr z, .Display
+	ld a, c
+	inc a
+	jr .Save
 
 .LeftPressed:
-	bit STEREO, [hl]
-	jr z, .SetStereo
-	jr .SetMono
+	ld a, c
+	dec a
 
-.NonePressed:
-	bit STEREO, [hl]
-	jr nz, .ToggleStereo
-	jr .ToggleMono
-
-.SetMono:
+.Save:
+	and 3
+	ld c, a
+	ld hl, wOptions
 	res STEREO, [hl]
-	call RestartMapMusic
-
-.ToggleMono:
-	ld de, .Mono
-	jr .Display
-
-.SetStereo:
+	and a
+	jr z, .SaveLayout
 	set STEREO, [hl]
-	call RestartMapMusic
 
-.ToggleStereo:
-	ld de, .Stereo
+.SaveLayout:
+	ld a, c
+	cp 2
+	jr nc, .FixedLayout
+	xor a
+.FixedLayout:
+	add a
+	ld b, a
+	ld hl, wOptions2
+	ld a, [hl]
+	and ~STEREO_ROUTING_MASK
+	or b
+	ld [hl], a
+	call RestartMapMusic
 
 .Display:
+	ld b, 0
+	ld hl, .Strings
+	add hl, bc
+	add hl, bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
 	hlcoord 11, 9
 	call PlaceString
 	and a
 	ret
 
-.Mono:   db "MONO  @"
-.Stereo: db "STEREO@"
+.Strings:
+	dw .Mono
+	dw .Stereo1
+	dw .Stereo2
+	dw .Stereo3
+
+.Mono:    db "MONO    @"
+.Stereo1: db "STEREO 1@"
+.Stereo2: db "STEREO 2@"
+.Stereo3: db "STEREO 3@"
 
 	const_def
 	const OPT_PRINT_LIGHTEST ; 0
@@ -465,20 +505,31 @@ Options_Frame:
 .RightPressed:
 	ld a, [hl]
 	inc a
+	cp NUM_FRAMES
+	jr nz, .Save
+	xor a
 	jr .Save
 
 .LeftPressed:
 	ld a, [hl]
 	dec a
+	cp -1
+	jr nz, .Save
+	ld a, NUM_FRAMES - 1
 
 .Save:
-	maskbits NUM_FRAMES
 	ld [hl], a
 UpdateFrame:
 	ld a, [wTextboxFrame]
+	inc a
+	ld e, a
+	ld d, 0
 	hlcoord 16, 15 ; where on the screen the number is drawn
-	add "1"
-	ld [hl], a
+	inc hl
+	ld a, " "
+	ld [hld], a
+	lb bc, PRINTNUM_LEFTALIGN, 2
+	call PrintNumFromReg
 	call LoadFontsExtra
 	and a
 	ret

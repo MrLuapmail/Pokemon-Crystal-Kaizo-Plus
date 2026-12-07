@@ -28,6 +28,8 @@ SGBLayoutJumptable:
 	dw .SGB_PokegearPals
 	dw .SGB_StatsScreenHPPals
 	dw .SGB_Pokedex
+	dw .SGB_Pokedex_EvoPage
+	dw .SGB_Pokedex_PicsPage
 	dw .SGB_SlotMachine
 	dw .SGB_BetaTitleScreen
 	dw .SGB_GSIntro
@@ -45,6 +47,7 @@ SGBLayoutJumptable:
 	dw .SGB_MagnetTrain
 	dw .SGB_PackPals
 	dw .SGB_TrainerCard
+	dw .SGB_TrainerCardKanto
 	dw .SGB_PokedexUnownMode
 	dw .SGB_BillsPC
 	dw .SGB_UnownPuzzle
@@ -225,6 +228,10 @@ SGBLayoutJumptable:
 	ld de, BlkPacket_Pokedex_PC
 	ret
 
+.SGB_Pokedex_EvoPage:
+.SGB_Pokedex_PicsPage:
+	ret
+
 .SGB_BillsPC:
 	ld hl, PalPacket_Pal01
 	ld de, wSGBPals
@@ -401,6 +408,7 @@ endr
 
 .SGB_Unused0D:
 .SGB_TrainerCard:
+.SGB_TrainerCardKanto:
 	ld hl, PalPacket_Diploma
 	ld de, BlkPacket_AllPal0
 	ret

@@ -38,6 +38,7 @@ PrintLetterDelay::
 ; text speed
 	ld a, [wOptions]
 	and %111
+	jr z, .end
 	jr .updatedelay
 
 .fast
@@ -96,6 +97,10 @@ CopyDataUntil::
 	ld a, l
 	cp c
 	jr nz, CopyDataUntil
+	ret
+
+PrintNumFromReg::
+	homecall _PrintNumFromReg
 	ret
 
 PrintNum::

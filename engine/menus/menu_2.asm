@@ -7,6 +7,25 @@ PlaceMenuItemName:
 	call PlaceString
 	ret
 
+PlaceMartMenuItemName:
+	push de
+	ld a, [wMenuSelection]
+	ld [wNamedObjectIndex], a
+	call GetItemName
+	cp TM01
+	jr c, .place_string
+	ld hl, wStringBuffer1
+	ld de, wStringBuffer4
+	ld bc, STRING_BUFFER_LENGTH
+	call CopyBytes
+	ld de, wStringBuffer4 + STRLEN("TM##")
+	callfar AppendTMHMMoveName
+	ld de, wStringBuffer4
+.place_string:
+	pop hl
+	call PlaceString
+	ret
+
 PlaceMenuItemQuantity:
 	push de
 	ld a, [wMenuSelection]
@@ -26,6 +45,35 @@ PlaceMenuItemQuantity:
 
 .done
 	ret
+
+PlaceItemInBagQuantity:
+	ld a, [wMenuSelection]
+	cp -1
+	jr z, ClearItemInBagQuantitysBox
+	; Place a text box of size 1x8 at 0, 0.
+	hlcoord 0, 0
+	ld b, 1
+	ld c, 8
+	call Textbox
+	hlcoord 1, 1
+	ld de, .InPackString
+	call PlaceString
+
+	hlcoord 6, 1
+	ld [hl], "×"
+	inc hl
+	ld de, wMenuSelectionQuantity
+	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
+	call PrintNum
+	ret
+
+.InPackString:
+	db "PACK@"
+
+ClearItemInBagQuantitysBox:
+	hlcoord 0, 0
+	lb bc, 3, 10
+	jp ClearBox
 
 PlaceMoneyTopRight:
 	ld hl, MoneyTopRightMenuHeader

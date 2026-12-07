@@ -270,3 +270,140 @@ ItemSwitch_BackwardsCopyBytes:
 	or c
 	jr nz, .loop
 	ret
+
+SortItemsInBag:
+; Select the pocket and its item record size.
+	ld c, 2
+	ld a, [wCurPocket]
+	cp ITEM_POCKET
+	jr z, .items
+	cp BALL_POCKET
+	jr z, .balls
+	cp KEY_ITEM_POCKET
+	jr z, .key_items
+	cp BERRY_POCKET
+	ret nz
+	ld hl, wNumBerries
+	ld a, MAX_BERRIES
+	jr .sort
+.items
+	ld hl, wNumItems
+	ld a, MAX_ITEMS
+	jr .sort
+.balls
+	ld hl, wNumBalls
+	ld a, MAX_BALLS
+	jr .sort
+.key_items
+	ld c, 1
+	ld hl, wNumKeyItems
+	ld a, MAX_KEY_ITEMS
+.sort
+; Reject invalid counts and leave the terminator untouched.
+	cp [hl]
+	ret c
+	ld a, [hli]
+	cp 2
+	ret c
+	dec a
+	ld b, a
+	push hl
+	push bc
+	inc b
+.check_end
+	ld a, [hl]
+	cp -1
+	jr z, .invalid
+	inc hl
+	bit 1, c
+	jr z, .check_next
+	inc hl
+.check_next
+	dec b
+	jr nz, .check_end
+	ld a, [hl]
+	pop bc
+	pop hl
+	cp -1
+	ret nz
+
+; Sort adjacent records, preserving quantities and the item count.
+.pass
+	push bc
+	push hl
+.loop
+	ld a, [hl]
+	call GetSortingItemIndex
+	ld d, a
+	push hl
+	inc hl
+	bit 1, c
+	jr z, .next_item
+	inc hl
+.next_item
+	ld a, [hl]
+	call GetSortingItemIndex
+	cp d
+	jr nc, .ordered
+
+	pop de
+	push hl
+	push bc
+	ld a, [de]
+	ld b, [hl]
+	ld [hl], a
+	ld a, b
+	ld [de], a
+	bit 1, c
+	jr z, .swapped
+	inc de
+	inc hl
+	ld a, [de]
+	ld b, [hl]
+	ld [hl], a
+	ld a, b
+	ld [de], a
+.swapped
+	pop bc
+	pop hl
+	jr .advance
+.ordered
+	pop de
+.advance
+	dec b
+	jr nz, .loop
+	pop hl
+	pop bc
+	dec b
+	jr nz, .pass
+	ret
+.invalid
+	pop bc
+	pop hl
+	ret
+
+GetSortingItemIndex:
+; Return the sort index of item a. Unlisted items sort last.
+	push hl
+	push bc
+	ld c, a
+	ld b, 0
+	ld hl, ItemNameOrder
+.loop
+	ld a, [hli]
+	cp -1
+	jr z, .not_found
+	cp c
+	jr z, .done
+	inc b
+	jr .loop
+.not_found
+	ld b, $fe
+.done
+	ld a, b
+	pop bc
+	pop hl
+	ret
+
+INCLUDE "data/items/sorting_order.asm"
+

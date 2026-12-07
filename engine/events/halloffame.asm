@@ -1,5 +1,3 @@
-HALLOFFAME_COLON EQU $63
-
 HallOfFame::
 	call HallOfFame_FadeOutMusic
 	ld a, [wStatusFlags]
@@ -518,10 +516,6 @@ DisplayHOFMon:
 
 HOF_AnimatePlayerPic:
 	call ClearBGPalettes
-	ld hl, vTiles2 tile HALLOFFAME_COLON
-	ld de, FontExtra + 13 tiles ; "<COLON>"
-	lb bc, BANK(FontExtra), 1
-	call Request2bpp
 	hlcoord 0, 0
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
 	ld a, " "
@@ -571,6 +565,15 @@ HOF_AnimatePlayerPic:
 	hlcoord 0, 12
 	lb bc, 4, 18
 	call Textbox
+	hlcoord 31, 0
+	lb bc, 2, 7
+	call Textbox
+	hlcoord 32, 1
+	ld de, .Crystal
+	call PlaceString
+	hlcoord 32, 2
+	ld de, .Kaizo
+	call PlaceString
 	hlcoord 2, 4
 	ld de, wPlayerName
 	call PlaceString
@@ -591,7 +594,7 @@ HOF_AnimatePlayerPic:
 	ld de, wGameTimeHours
 	lb bc, 2, 3
 	call PrintNum
-	ld [hl], HALLOFFAME_COLON
+	ld [hl], "<COLON>"
 	inc hl
 	ld de, wGameTimeMinutes
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
@@ -602,3 +605,9 @@ HOF_AnimatePlayerPic:
 
 .PlayTime:
 	db "PLAY TIME@"
+
+.Crystal:
+	db "CRYSTAL@"
+
+.Kaizo:
+	db "KAIZO+@"

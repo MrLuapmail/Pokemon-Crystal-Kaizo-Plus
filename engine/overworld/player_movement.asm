@@ -30,6 +30,25 @@ DoPlayerMovement::
 	ret
 
 .TranslateIntoMovement:
+if DEF(_DEBUG)
+	ld a, [wCurInput]
+	and A_BUTTON
+	jr z, .regular_move
+	ld a, [wCurInput]
+	and D_PAD
+	jr z, .regular_move
+	call .GetAction
+	ld a, [wWalkingTile]
+	cp -1
+	ld a, STEP_BACK_LEDGE
+	jr z, .hopback
+	ld a, STEP_BIKE
+.hopback
+	call .DoStep
+	scf
+	ret
+.regular_move
+endc
 	ld a, [wPlayerState]
 	cp PLAYER_NORMAL
 	jr z, .Normal
@@ -275,10 +294,8 @@ DoPlayerMovement::
 	jr nc, .ice
 
 ; Downhill riding is slower when not moving down.
-        call .RunCheck
-	jr z, .fast
 	call .BikeCheck
-	jr nz, .walk
+	jr nz, .HandleWalkAndRun
 
 	ld hl, wBikeFlags
 	bit BIKEFLAGS_DOWNHILL_F, [hl]
@@ -318,6 +335,28 @@ DoPlayerMovement::
 .bump
 	xor a
 	ret
+
+.HandleWalkAndRun
+	ld a, [wWalkingDirection]
+	cp STANDING
+	jr z, .ensurewalk
+	ldh a, [hJoypadDown]
+	and B_BUTTON
+if DEF(_DEBUG)
+else
+	cp B_BUTTON	; Delete this line to Default Run, Press B to walk
+endc
+	jr nz, .ensurewalk
+	ld a, [wPlayerState]
+	cp PLAYER_RUN
+	call nz, .StartRunning
+	jr .fast
+
+.ensurewalk
+	ld a, [wPlayerState]
+	cp PLAYER_NORMAL
+	call nz, .StartWalking
+	jr .walk
 
 .TrySurf:
 	call .CheckSurfPerms
@@ -738,14 +777,6 @@ ENDM
 	ret z
 	cp PLAYER_SKATE
 	ret
-.RunCheck:
-	ld a, [wPlayerState]
-	cp PLAYER_NORMAL
-	ret nz
-	ldh a, [hJoypadDown]
-	and B_BUTTON
-	cp B_BUTTON
-	ret
 .CheckWalkable:
 ; Return 0 if tile a is land. Otherwise, return carry.
 
@@ -790,6 +821,22 @@ ENDM
 	ret
 
 .GetOutOfWater:
+	push bc
+	ld a, PLAYER_NORMAL
+	ld [wPlayerState], a
+	call UpdatePlayerSprite ; UpdateSprites
+	pop bc
+	ret
+
+.StartRunning:
+	push bc
+	ld a, PLAYER_RUN
+	ld [wPlayerState], a
+	call UpdatePlayerSprite ; UpdateSprites
+	pop bc
+	ret
+
+.StartWalking:
 	push bc
 	ld a, PLAYER_NORMAL
 	ld [wPlayerState], a

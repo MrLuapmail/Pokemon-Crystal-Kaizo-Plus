@@ -3,7 +3,7 @@ treemon_map: MACRO
 	db \2 ; treemon set
 ENDM
 
-TreeMonMaps:
+TreeMonMaps::
 	treemon_map ILEX_FOREST, TREEMON_SET_FOREST
 	treemon_map ROUTE_29, TREEMON_SET_CANYON
 	treemon_map ROUTE_30, TREEMON_SET_CANYON
@@ -40,7 +40,7 @@ TreeMonMaps:
 	treemon_map BATTLE_TOWER_OUTSIDE, TREEMON_SET_ROUTE
 	db -1
 
-RockMonMaps:
+RockMonMaps::
 	treemon_map BURNED_TOWER_1F, TREEMON_SET_ROCK
 	treemon_map SLOWPOKE_WELL_B1F, TREEMON_SET_ROCK
 	treemon_map DARK_CAVE_VIOLET_ENTRANCE, TREEMON_SET_ROCK

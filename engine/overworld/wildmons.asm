@@ -174,6 +174,12 @@ FindNest:
 	ret
 
 TryWildEncounter::
+if DEF(_DEBUG)
+	ldh a, [hJoypadDown]
+	and A_BUTTON
+	cp A_BUTTON
+	jr z, .no_battle ; ignore encounters
+endc
 ; Try to trigger a wild encounter.
 	call .EncounterRate
 	jr nc, .no_battle
@@ -194,10 +200,19 @@ TryWildEncounter::
 
 .EncounterRate:
 	call GetMapEncounterRate
+	call ApplyRunningEffectOnEncounterRate
 	call ApplyMusicEffectOnEncounterRate
 	call ApplyCleanseTagEffectOnEncounterRate
 	call Random
 	cp b
+	ret
+
+ApplyRunningEffectOnEncounterRate::
+; Running doubles encounter rate.
+	ld a, [wPlayerState]
+	cp PLAYER_RUN
+	ret nz
+	sla b
 	ret
 
 GetMapEncounterRate:

@@ -1490,7 +1490,13 @@ wEnemyHPPal:: db
 wHPPals:: ds PARTY_LENGTH
 wCurHPPal:: db
 
-	ds 7
+; Pokégear wild encounters
+wGearWildLandPtr:: dw
+wGearWildFloor:: db
+wGearWildMethod:: db
+wGearWildTime:: db
+wGearWildBank:: db
+wGearWildPrevious:: db
 
 wSGBPals:: ds 48
 
@@ -1564,13 +1570,12 @@ wCreditsLYOverride:: db
 NEXTU
 ; pokedex
 wPrevDexEntryJumptableIndex:: db
-if DEF(_CRYSTAL11)
 wPrevDexEntryBackup:: db
+if DEF(_CRYSTAL11)
+wUnusedPokedexByte:: db
 else
-wPrevDexEntryBackup::
 wPokedexStatus:: db
 endc
-wUnusedPokedexByte:: db
 
 NEXTU
 ; pokegear
@@ -1687,7 +1692,15 @@ wWhichIndexSet:: db
 wScrollingMenuCursorPosition:: db
 wWindowStackSize:: db
 
-	ds 8
+; Pokégear wild encounter display
+wGearWildRowsLeft:: db
+wGearWildRow:: db
+wGearWildSpecies:: db
+wGearWildLevel:: db
+wGearWildPercent:: db
+wGearWildMethodType:: db
+wGearWildMaxLevel:: db
+	ds 1
 
 ; menu header
 wMenuHeader::
@@ -2283,7 +2296,7 @@ wStringBuffer5:: ds STRING_BUFFER_LENGTH
 
 wBattleMenuCursorPosition:: db
 
-	ds 1
+wBuffer1:: db
 
 wCurBattleMon:: db
 wCurMoveNum:: db
@@ -2296,6 +2309,7 @@ wItemsPocketCursor::    db
 wKeyItemsPocketCursor:: db
 wBallsPocketCursor::    db
 wTMHMPocketCursor::     db
+wBerryPocketCursor::    db
 
 wPCItemsScrollPosition::        db
 	ds 1
@@ -2303,6 +2317,7 @@ wItemsPocketScrollPosition::    db
 wKeyItemsPocketScrollPosition:: db
 wBallsPocketScrollPosition::    db
 wTMHMPocketScrollPosition::     db
+wBerryPocketScrollPosition::    db
 
 wSwitchMon::
 wSwitchItem::
@@ -2807,6 +2822,7 @@ NEXTU
 wDudeNumItems:: db
 wDudeItems:: ds 2 * 4 + 1
 
+wDudeNumBerries::
 wDudeNumKeyItems:: db
 wDudeKeyItems:: ds 18 + 1
 
@@ -2927,7 +2943,10 @@ wStartSecond:: db
 
 wRTC:: ds 4
 
-	ds 4
+wPokedexEntryType:: db
+wPokedexEntryPageNum:: db
+wPokedexEvoStage2:: db
+wPokedexEvoStage3:: db
 
 wDST::
 ; bit 7: dst
@@ -2944,7 +2963,7 @@ wGameTimeFrames::  db
 
 wCurDay:: db
 
-	ds 1
+wPokedexShinyToggle:: db
 
 wObjectFollow_Leader:: db
 wObjectFollow_Follower:: db
@@ -2960,8 +2979,6 @@ wObject{d:n}Struct:: object_struct wObject{d:n}
 endr
 
 wCmdQueue:: ds CMDQUEUE_CAPACITY * CMDQUEUE_ENTRY_SIZE
-
-	ds 40
 
 wMapObjects::
 wPlayerObject:: map_object wPlayer ; player is map object 0
@@ -3034,6 +3051,9 @@ wKeyItems:: ds MAX_KEY_ITEMS + 1
 wNumBalls:: db
 wBalls:: ds MAX_BALLS * 2 + 1
 
+wNumBerries:: db
+wBerries:: ds MAX_BERRIES * 2 + 1
+
 wNumPCItems:: db
 wPCItems:: ds MAX_PC_ITEMS * 2 + 1
 
@@ -3046,7 +3066,7 @@ wPokegearFlags::
 	db
 wRadioTuningKnob:: db
 wLastDexMode:: db
-	ds 1
+wCurPokedexColor:: db
 wWhichRegisteredItem:: db
 wRegisteredItem:: db
 

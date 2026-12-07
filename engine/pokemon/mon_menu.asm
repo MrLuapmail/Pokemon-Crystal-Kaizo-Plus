@@ -8,6 +8,9 @@ HasNoItems:
 	ld a, [wNumBalls]
 	and a
 	ret nz
+	ld a, [wNumBerries]
+	and a
+	ret nz
 	ld hl, wTMsHMs
 	ld b, NUM_TMS + NUM_HMS
 .loop
@@ -204,6 +207,17 @@ GiveTakePartyMonItem:
 	cp EGG
 	jr z, .cancel
 
+	call GetPartyItemLocation
+	ld a, [hl]
+	and a
+	ld de, .noItemString
+	jr z, .not_holding_anything
+	ld [wNamedObjectIndex], a
+	call GetItemName
+	ld de, wStringBuffer1
+.not_holding_anything
+	hlcoord 1, 16
+	call PlaceString
 	ld hl, GiveTakeItemMenuData
 	call LoadMenuHeader
 	call VerticalMenu
@@ -216,8 +230,11 @@ GiveTakePartyMonItem:
 	ld bc, MON_NAME_LENGTH
 	call CopyBytes
 	ld a, [wMenuCursorY]
-	cp 1
-	jr nz, .take
+	cp 2 ; 2 = take
+	jr z, .take
+	cp 3 ; 3 = swap
+	jr z, .swap
+	; 1 = give
 
 	call LoadStandardMenuHeader
 	call ClearPalettes
@@ -233,9 +250,17 @@ GiveTakePartyMonItem:
 	ld a, 3
 	ret
 
+.swap
+	call SwapPartyItem
+	ld a, 3
+	ret
+
 .cancel
 	ld a, 3
 	ret
+
+.noItemString
+	db "No held item@"
 
 .GiveItem:
 	call GetItemToGive
@@ -324,6 +349,73 @@ PCGiveItem:
 	newfarcall ItemIsMail
 	ret nc
 	jp ComposeMailMessage
+
+SwapPartyItem:
+	ld a, [wPartyCount]
+	cp 2
+	jp c, .DontSwap
+	call GetPartyItemLocation
+	ld d, [hl]
+	farcall ItemIsMail
+	jp c, .CannotSwapMail
+	ld a, [wCurPartyMon]
+	inc a
+	ld [wSwitchMon], a
+	farcall HoldSwitchmonIcon
+	farcall InitPartyMenuNoCancel
+	ld a, 4
+	ld [wPartyMenuActionText], a
+	farcall WritePartyMenuTilemap
+	farcall PrintPartyMenuText
+	hlcoord 0, 1
+	ld bc, 20 * 2
+	ld a, [wSwitchMon]
+	dec a
+	call AddNTimes
+	ld [hl], "▷"
+	call WaitBGMap
+	call SetPalettes
+	call DelayFrame
+	farcall PartyMenuSelect
+	bit 1, b
+	jr c, .DontSwap
+	ld a, [wCurPartySpecies]
+	cp EGG
+	jr z, .DontSwap
+	call GetPartyItemLocation
+	ld d, [hl]
+	farcall ItemIsMail
+	jr c, .CannotSwapMail
+	; wSwitchMon contains first selected pkmn
+	; wCurPartyMon contains second selected pkmn
+	; getting pkmn2 item and putting into stack item addr + item id
+	call GetPartyItemLocation
+	ld a, [hl] ; a pkmn2 contains item
+	push hl
+	push af
+	; getting pkmn 1 item and putting item id into b
+	ld a, [wSwitchMon]
+	dec a
+	ld [wCurPartyMon], a
+	call GetPartyItemLocation
+	ld a, [hl] ; a pkmn1 contains item
+	ld b, a
+	; actual swap
+	pop af
+	ld [hl], a ; pkmn1 get pkm2 item
+	pop hl
+	ld a, b
+	ld [hl], a ; pkmn1 get pkm2 item
+	xor a
+	ld [wPartyMenuActionText], a
+	jp CancelPokemonAction
+.CannotSwapMail
+	ld hl, PokemonRemoveMailText
+	call MenuTextboxBackup
+.DontSwap
+	xor a
+	ld [wPartyMenuActionText], a
+	jp CancelPokemonAction
 
 TryGiveItemToPartymon:
 	call SpeechTextbox
@@ -434,15 +526,16 @@ TakePartyItem:
 
 GiveTakeItemMenuData:
 	db MENU_SPRITE_ANIMS | MENU_BACKUP_TILES ; flags
-	menu_coords 12, 12, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+	menu_coords 13, 10, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
 	dw .Items
 	db 1 ; default option
 
 .Items:
 	db STATICMENU_CURSOR ; flags
-	db 2 ; # items
+	db 3 ; # items
 	db "GIVE@"
 	db "TAKE@"
+	db "SWAP@"
 
 PokemonSwapItemText:
 	text_far _PokemonSwapItemText
@@ -695,10 +788,6 @@ MonMenu_Fly:
 
 .Error:
 	ld a, $0
-	ret
-
-.NoReload: ; unreferenced
-	ld a, $1
 	ret
 
 MonMenu_Flash:
@@ -981,10 +1070,13 @@ MoveScreenLoop:
 	hlcoord 1, 11
 	ld bc, 5
 	call ByteFill
+	hlcoord 1, 11
+	lb bc, 5, 7
+	call ClearBox
 	hlcoord 1, 12
 	lb bc, 5, SCREEN_WIDTH - 2
 	call ClearBox
-	hlcoord 1, 12
+	hlcoord 2, 13
 	ld de, String_MoveWhere
 	call PlaceString
 	jp .joy_loop
@@ -1017,6 +1109,8 @@ MoveScreenLoop:
 	ld a, [wCurPartyMon]
 	cp b
 	jp z, .joy_loop
+	ld de, SFX_SWITCH_POCKETS
+	call PlaySFX
 	jp MoveScreenLoop
 
 .d_left
@@ -1031,6 +1125,8 @@ MoveScreenLoop:
 	ld a, [wCurPartyMon]
 	cp b
 	jp z, .joy_loop
+	ld de, SFX_SWITCH_POCKETS
+	call PlaySFX
 	jp MoveScreenLoop
 
 .cycle_right
@@ -1080,6 +1176,25 @@ MoveScreenLoop:
 	jp .moving_move
 
 .place_move
+	call .IsActiveBattleMon
+	jr nz, .swap_party_moves
+	ld a, [wPlayerSubStatus5]
+	bit SUBSTATUS_TRANSFORMED, a
+	jp nz, .swap_moves
+	ld hl, wPartyMon1Moves
+	ld a, [wCurPartyMon]
+	call GetPartyLocation
+	ld de, wBattleMonMoves
+	ld b, NUM_MOVES
+.compare_moves
+	ld a, [de]
+	cp [hl]
+	jp nz, .swap_moves
+	inc de
+	inc hl
+	dec b
+	jr nz, .compare_moves
+.swap_party_moves
 	ld hl, wPartyMon1Moves
 	ld bc, PARTYMON_STRUCT_LENGTH
 	ld a, [wCurPartyMon]
@@ -1090,18 +1205,35 @@ MoveScreenLoop:
 	ld bc, wPartyMon1PP - wPartyMon1Moves
 	add hl, bc
 	call .copy_move
-	ld a, [wBattleMode]
-	jr z, .swap_moves
+	call .IsActiveBattleMon
+	jr nz, .swap_moves
 	ld hl, wBattleMonMoves
-	ld bc, wBattleMonStructEnd - wBattleMon
-	ld a, [wCurPartyMon]
-	call AddNTimes
-	push hl
 	call .copy_move
-	pop hl
-	ld bc, wBattleMonPP - wBattleMonMoves
-	add hl, bc
+	ld hl, wBattleMonPP
 	call .copy_move
+
+	ld hl, wPlayerDisableCount
+	ld a, [hl]
+	swap a
+	and $f
+	ld b, a
+	ld a, [wMenuCursorY]
+	cp b
+	jr nz, .check_other_slot
+	ld a, [wSwappingMove]
+	jr .set_disabled_slot
+.check_other_slot
+	ld a, [wSwappingMove]
+	cp b
+	jr nz, .swap_moves
+	ld a, [wMenuCursorY]
+.set_disabled_slot
+	swap a
+	ld b, a
+	ld a, [hl]
+	and $f
+	or b
+	ld [hl], a
 
 .swap_moves
 	ld de, SFX_SWITCH_POKEMON
@@ -1117,6 +1249,18 @@ MoveScreenLoop:
 	lb bc, 1, 9
 	call ClearBox
 	jp .loop
+
+.IsActiveBattleMon
+	ld a, [wBattleMode]
+	and a
+	jr z, .not_active
+	ld a, [wCurBattleMon]
+	ld hl, wCurPartyMon
+	cp [hl]
+	ret
+.not_active
+	or 1
+	ret
 
 .copy_move
 	push hl
@@ -1156,7 +1300,7 @@ MoveScreen2DMenuData:
 	db D_UP | D_DOWN | D_LEFT | D_RIGHT | A_BUTTON | B_BUTTON ; accepted buttons
 
 String_MoveWhere:
-	db "Where?@"
+	db "Select a move<NEXT>to swap places.@"
 
 SetUpMoveScreenBG:
 	call ClearBGPalettes
@@ -1250,19 +1394,27 @@ PrepareToPlaceMoveData:
 PlaceMoveData:
 	xor a
 	ldh [hBGMapMode], a
+
+; Print UI elements
 	hlcoord 0, 10
 	ld de, String_MoveType_Top
 	call PlaceString
 	hlcoord 0, 11
 	ld de, String_MoveType_Bottom
 	call PlaceString
-	hlcoord 12, 12
+	hlcoord 1, 11
 	ld de, String_MoveAtk
 	call PlaceString
-	ld a, [wCurSpecies]
-	ld b, a
-	hlcoord 2, 12
-	predef PrintMoveType
+	hlcoord 1, 12
+	ld de, String_MoveAcc
+	call PlaceString
+	hlcoord 1, 13
+	ld de, String_MoveEff
+	call PlaceString
+
+; Print move category
+
+; Verify if it has power
 	ld a, [wCurSpecies]
 	dec a
 	ld hl, Moves + MOVE_POWER
@@ -1271,6 +1423,100 @@ PlaceMoveData:
 	ld a, BANK(Moves)
 	call GetFarByte
 	hlcoord 16, 12
+	cp 2
+	jr c, .status_move
+	
+; Verifify if physical or special
+	ld a, [wCurSpecies]
+	dec a
+	ld bc, MOVE_LENGTH
+	ld hl, Moves
+	call AddNTimes
+	ld de, wStringBuffer1
+	ld a, BANK(Moves)
+	call FarCopyBytes
+	ld a, [wStringBuffer1 + MOVE_TYPE]
+	cp SPECIAL
+	jr nc, .special_category
+
+; IF PHYSICAL
+	hlcoord 11, 13
+	ld de, String_MovePhy
+	call PlaceString
+	jr .printed_category
+
+; IF SPECIAL
+.special_category
+	hlcoord 11, 13
+	ld de, String_MoveSpe
+	call PlaceString
+	jr .printed_category
+
+; IF STATUS
+.status_move
+	hlcoord 11, 13
+	ld de, String_MoveSta
+	call PlaceString
+
+.printed_category
+	hlcoord 10, 13
+	ld [hl], "/"
+	call PlaceString
+
+; Print move effect chance
+	ld a, [wCurSpecies]
+	ld bc, MOVE_LENGTH
+	ld hl, (Moves + MOVE_CHANCE) - MOVE_LENGTH
+	call AddNTimes
+	ld a, BANK(Moves)
+	call GetFarByte
+	cp 1
+	jr c, .if_null_chance
+	Call ConvertPercentages
+	ld [wBuffer1], a
+	ld de, wBuffer1
+	lb bc, 1, 3
+	hlcoord 5, 13
+	call PrintNum
+	jr .skip_null_chance
+
+.if_null_chance
+	ld de, String_MoveNoPower
+	ld bc, 3
+	hlcoord 5, 13
+	call PlaceString
+
+.skip_null_chance
+
+; Print move accuracy
+	ld a, [wCurSpecies]
+	ld bc, MOVE_LENGTH
+	ld hl, (Moves + MOVE_ACC) - MOVE_LENGTH
+	call AddNTimes
+	ld a, BANK(Moves)
+	call GetFarByte
+	Call ConvertPercentages
+	ld [wBuffer1], a
+	ld de, wBuffer1
+	lb bc, 1, 3
+	hlcoord 5, 12
+	call PrintNum
+
+; Print move type
+	ld a, [wCurSpecies]
+	ld b, a
+	hlcoord 10, 12
+	predef PrintMoveType
+
+; Print move power
+	ld a, [wCurSpecies]
+	dec a
+	ld hl, Moves + MOVE_POWER
+	ld bc, MOVE_LENGTH
+	call AddNTimes
+	ld a, BANK(Moves)
+	call GetFarByte
+	hlcoord 5, 11
 	cp 2
 	jr c, .no_power
 	ld [wTextDecimalByte], a
@@ -1283,21 +1529,88 @@ PlaceMoveData:
 	ld de, String_MoveNoPower
 	call PlaceString
 
+; Print move description
 .description
-	hlcoord 1, 14
+	hlcoord 1, 15
 	predef PrintMoveDescription
 	ld a, $1
 	ldh [hBGMapMode], a
 	ret
 
+; Convert a value from 0 to 255 to a percentage
+; from 0 to 100, rounded to the nearest integer.
+BattleMoveInfoConvertAccuracy:
+	ld a, [wBuffer1]
+	call ConvertPercentages
+	ld [wBuffer1], a
+	ret
+
+ConvertPercentages:
+
+	; Overwrite the "hl" register.
+	ld l, a
+	ld h, 0
+	push af
+
+	; Multiplies the value of the "hl" register by 3.
+	add hl, hl
+	add a, l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+
+	; Multiplies the value of the "hl" register
+	; by 8. The value of the "hl" register
+	; is now 24 times its original value.
+	add hl, hl
+	add hl, hl
+	add hl, hl
+
+	; Add the original value of the "hl" value to itself,
+	; making it 25 times its original value.
+	pop af
+	add a, l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+
+	; Multiply the value of the "hl" register by
+	; 4, making it 100 times its original value.
+	add hl, hl
+	add hl, hl
+
+	; Divide by 255 and round to the nearest integer.
+	ld a, l
+	add a, $80
+	jr nc, .no_carry
+	inc h
+.no_carry
+	add a, h
+	ld a, h
+	adc 0
+	ret
+
+; UI elements
 String_MoveType_Top:
-	db "┌─────┐@"
+	db "┌───────┐@"
 String_MoveType_Bottom:
-	db "│TYPE/└@"
+	db "│       └@"
 String_MoveAtk:
-	db "ATK/@"
+	db "POW/@"
+String_MoveAcc:
+	db "ACC/@"
+String_MoveEff:
+	db "EFF/@"
 String_MoveNoPower:
 	db "---@"
+String_MovePhy:
+	db "PHYSICAL@"
+String_MoveSpe:
+	db "SPECIAL @"
+String_MoveSta:
+	db "OTHER   @"
 
 PlaceMoveScreenArrows:
 	call PlaceMoveScreenLeftArrow

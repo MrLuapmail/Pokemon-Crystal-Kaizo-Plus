@@ -1,4 +1,4 @@
-ContestMons:
+ContestMons::
 	;   %, species,   min, max
 	db 20, CATERPIE,   25, 25
 	db 20, WEEDLE,     25, 25

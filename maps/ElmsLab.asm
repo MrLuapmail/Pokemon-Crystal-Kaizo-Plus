@@ -616,7 +616,18 @@ ElmsLabTrashcan:
 	jumptext ElmsLabTrashcanText
 
 ElmsLabPC:
+	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
+	iftrue .fullpc
+.itempc
 	jumptext ElmsLabPCText
+	sjump .endpc
+.fullpc
+	opentext
+	special PokemonCenterPC
+	closetext
+	sjump .endpc
+.endpc
+	end
 
 ElmsLabTrashcan2: ; unreferenced
 	jumpstd TrashCanScript
@@ -1015,6 +1026,10 @@ ElmAfterTheftText5:
 	line "true? Th-that's"
 	cont "incredible!"
 
+	para "The #DEX shows"
+	line "how #MON evolve"
+	cont "and learn moves."
+
 	para "He is superb at"
 	line "seeing the poten-"
 	cont "tial of people as"
@@ -1389,7 +1404,7 @@ AideText_GetPocketPCText:
 
 	para "It's a Pocket PC!"
 	done
-	
+
 AideText_PocketPCInfoText:
 	text "Use this to manage"
 	line "your party."

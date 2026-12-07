@@ -1,0 +1,2790 @@
+; Landmark, area, and encounter table pointers.
+GearWildLandmarks:
+	db LANDMARK_NEW_BARK_TOWN
+	dw GearWild_LANDMARK_NEW_BARK_TOWN
+	db LANDMARK_ROUTE_29
+	dw GearWild_LANDMARK_ROUTE_29
+	db LANDMARK_CHERRYGROVE_CITY
+	dw GearWild_LANDMARK_CHERRYGROVE_CITY
+	db LANDMARK_ROUTE_30
+	dw GearWild_LANDMARK_ROUTE_30
+	db LANDMARK_ROUTE_31
+	dw GearWild_LANDMARK_ROUTE_31
+	db LANDMARK_VIOLET_CITY
+	dw GearWild_LANDMARK_VIOLET_CITY
+	db LANDMARK_SPROUT_TOWER
+	dw GearWild_LANDMARK_SPROUT_TOWER
+	db LANDMARK_ROUTE_32
+	dw GearWild_LANDMARK_ROUTE_32
+	db LANDMARK_RUINS_OF_ALPH
+	dw GearWild_LANDMARK_RUINS_OF_ALPH
+	db LANDMARK_UNION_CAVE
+	dw GearWild_LANDMARK_UNION_CAVE
+	db LANDMARK_ROUTE_33
+	dw GearWild_LANDMARK_ROUTE_33
+	db LANDMARK_AZALEA_TOWN
+	dw GearWild_LANDMARK_AZALEA_TOWN
+	db LANDMARK_SLOWPOKE_WELL
+	dw GearWild_LANDMARK_SLOWPOKE_WELL
+	db LANDMARK_ILEX_FOREST
+	dw GearWild_LANDMARK_ILEX_FOREST
+	db LANDMARK_ROUTE_34
+	dw GearWild_LANDMARK_ROUTE_34
+	db LANDMARK_GOLDENROD_CITY
+	dw GearWild_LANDMARK_GOLDENROD_CITY
+	db LANDMARK_ROUTE_35
+	dw GearWild_LANDMARK_ROUTE_35
+	db LANDMARK_NATIONAL_PARK
+	dw GearWild_LANDMARK_NATIONAL_PARK
+	db LANDMARK_ROUTE_36
+	dw GearWild_LANDMARK_ROUTE_36
+	db LANDMARK_ROUTE_37
+	dw GearWild_LANDMARK_ROUTE_37
+	db LANDMARK_ECRUTEAK_CITY
+	dw GearWild_LANDMARK_ECRUTEAK_CITY
+	db LANDMARK_TIN_TOWER
+	dw GearWild_LANDMARK_TIN_TOWER
+	db LANDMARK_BURNED_TOWER
+	dw GearWild_LANDMARK_BURNED_TOWER
+	db LANDMARK_ROUTE_38
+	dw GearWild_LANDMARK_ROUTE_38
+	db LANDMARK_ROUTE_39
+	dw GearWild_LANDMARK_ROUTE_39
+	db LANDMARK_OLIVINE_CITY
+	dw GearWild_LANDMARK_OLIVINE_CITY
+	db LANDMARK_BATTLE_TOWER
+	dw GearWild_LANDMARK_BATTLE_TOWER
+	db LANDMARK_ROUTE_40
+	dw GearWild_LANDMARK_ROUTE_40
+	db LANDMARK_WHIRL_ISLANDS
+	dw GearWild_LANDMARK_WHIRL_ISLANDS
+	db LANDMARK_ROUTE_41
+	dw GearWild_LANDMARK_ROUTE_41
+	db LANDMARK_CIANWOOD_CITY
+	dw GearWild_LANDMARK_CIANWOOD_CITY
+	db LANDMARK_ROUTE_42
+	dw GearWild_LANDMARK_ROUTE_42
+	db LANDMARK_MT_MORTAR
+	dw GearWild_LANDMARK_MT_MORTAR
+	db LANDMARK_MAHOGANY_TOWN
+	dw GearWild_LANDMARK_MAHOGANY_TOWN
+	db LANDMARK_ROUTE_43
+	dw GearWild_LANDMARK_ROUTE_43
+	db LANDMARK_LAKE_OF_RAGE
+	dw GearWild_LANDMARK_LAKE_OF_RAGE
+	db LANDMARK_ROUTE_44
+	dw GearWild_LANDMARK_ROUTE_44
+	db LANDMARK_ICE_PATH
+	dw GearWild_LANDMARK_ICE_PATH
+	db LANDMARK_BLACKTHORN_CITY
+	dw GearWild_LANDMARK_BLACKTHORN_CITY
+	db LANDMARK_DRAGONS_DEN
+	dw GearWild_LANDMARK_DRAGONS_DEN
+	db LANDMARK_ROUTE_45
+	dw GearWild_LANDMARK_ROUTE_45
+	db LANDMARK_DARK_CAVE
+	dw GearWild_LANDMARK_DARK_CAVE
+	db LANDMARK_ROUTE_46
+	dw GearWild_LANDMARK_ROUTE_46
+	db LANDMARK_SILVER_CAVE
+	dw GearWild_LANDMARK_SILVER_CAVE
+	db LANDMARK_PALLET_TOWN
+	dw GearWild_LANDMARK_PALLET_TOWN
+	db LANDMARK_ROUTE_1
+	dw GearWild_LANDMARK_ROUTE_1
+	db LANDMARK_VIRIDIAN_CITY
+	dw GearWild_LANDMARK_VIRIDIAN_CITY
+	db LANDMARK_ROUTE_2
+	dw GearWild_LANDMARK_ROUTE_2
+	db LANDMARK_ROUTE_3
+	dw GearWild_LANDMARK_ROUTE_3
+	db LANDMARK_MT_MOON
+	dw GearWild_LANDMARK_MT_MOON
+	db LANDMARK_ROUTE_4
+	dw GearWild_LANDMARK_ROUTE_4
+	db LANDMARK_CERULEAN_CITY
+	dw GearWild_LANDMARK_CERULEAN_CITY
+	db LANDMARK_ROUTE_24
+	dw GearWild_LANDMARK_ROUTE_24
+	db LANDMARK_ROUTE_25
+	dw GearWild_LANDMARK_ROUTE_25
+	db LANDMARK_ROUTE_5
+	dw GearWild_LANDMARK_ROUTE_5
+	db LANDMARK_ROUTE_6
+	dw GearWild_LANDMARK_ROUTE_6
+	db LANDMARK_VERMILION_CITY
+	dw GearWild_LANDMARK_VERMILION_CITY
+	db LANDMARK_DIGLETTS_CAVE
+	dw GearWild_LANDMARK_DIGLETTS_CAVE
+	db LANDMARK_ROUTE_7
+	dw GearWild_LANDMARK_ROUTE_7
+	db LANDMARK_ROUTE_8
+	dw GearWild_LANDMARK_ROUTE_8
+	db LANDMARK_ROUTE_9
+	dw GearWild_LANDMARK_ROUTE_9
+	db LANDMARK_ROCK_TUNNEL
+	dw GearWild_LANDMARK_ROCK_TUNNEL
+	db LANDMARK_ROUTE_10
+	dw GearWild_LANDMARK_ROUTE_10
+	db LANDMARK_CELADON_CITY
+	dw GearWild_LANDMARK_CELADON_CITY
+	db LANDMARK_ROUTE_11
+	dw GearWild_LANDMARK_ROUTE_11
+	db LANDMARK_ROUTE_12
+	dw GearWild_LANDMARK_ROUTE_12
+	db LANDMARK_ROUTE_13
+	dw GearWild_LANDMARK_ROUTE_13
+	db LANDMARK_ROUTE_14
+	dw GearWild_LANDMARK_ROUTE_14
+	db LANDMARK_ROUTE_15
+	dw GearWild_LANDMARK_ROUTE_15
+	db LANDMARK_ROUTE_16
+	dw GearWild_LANDMARK_ROUTE_16
+	db LANDMARK_ROUTE_17
+	dw GearWild_LANDMARK_ROUTE_17
+	db LANDMARK_ROUTE_18
+	dw GearWild_LANDMARK_ROUTE_18
+	db LANDMARK_FUCHSIA_CITY
+	dw GearWild_LANDMARK_FUCHSIA_CITY
+	db LANDMARK_ROUTE_19
+	dw GearWild_LANDMARK_ROUTE_19
+	db LANDMARK_ROUTE_20
+	dw GearWild_LANDMARK_ROUTE_20
+	db LANDMARK_CINNABAR_ISLAND
+	dw GearWild_LANDMARK_CINNABAR_ISLAND
+	db LANDMARK_ROUTE_21
+	dw GearWild_LANDMARK_ROUTE_21
+	db LANDMARK_ROUTE_22
+	dw GearWild_LANDMARK_ROUTE_22
+	db LANDMARK_VICTORY_ROAD
+	dw GearWild_LANDMARK_VICTORY_ROAD
+	db LANDMARK_ROUTE_26
+	dw GearWild_LANDMARK_ROUTE_26
+	db LANDMARK_ROUTE_27
+	dw GearWild_LANDMARK_ROUTE_27
+	db LANDMARK_TOHJO_FALLS
+	dw GearWild_LANDMARK_TOHJO_FALLS
+	db LANDMARK_ROUTE_28
+	dw GearWild_LANDMARK_ROUTE_28
+	db -1
+
+GearWild_LANDMARK_NEW_BARK_TOWN:
+	dw GearWildLandName_LANDMARK_NEW_BARK_TOWN
+	db 1
+	dw GearWildMap_NEW_BARK_TOWN
+GearWildLandName_LANDMARK_NEW_BARK_TOWN:
+	db "NEW BARK TOWN@"
+
+GearWildMap_NEW_BARK_TOWN:
+	dw GearWildName_NEW_BARK_TOWN
+	db 6
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_NEW_BARK_TOWN)
+	dw GearWildWater_NEW_BARK_TOWN + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_NEW_BARK_TOWN:
+	db "NEW BARK TOW@"
+
+GearWild_LANDMARK_ROUTE_29:
+	dw GearWildLandName_LANDMARK_ROUTE_29
+	db 1
+	dw GearWildMap_ROUTE_29
+GearWildLandName_LANDMARK_ROUTE_29:
+	db "ROUTE 29@"
+
+GearWildMap_ROUTE_29:
+	dw GearWildName_ROUTE_29
+	db 3
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_29)
+	dw GearWildGrass_ROUTE_29 + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Canyon)
+	dw TreeMonSet_Canyon
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Canyon)
+	dw TreeMonSet_Canyon.Rare
+GearWildName_ROUTE_29:
+	db "ROUTE 29@"
+
+GearWild_LANDMARK_CHERRYGROVE_CITY:
+	dw GearWildLandName_LANDMARK_CHERRYGROVE_CITY
+	db 1
+	dw GearWildMap_CHERRYGROVE_CITY
+GearWildLandName_LANDMARK_CHERRYGROVE_CITY:
+	db "CHERRYGROVE CITY@"
+
+GearWildMap_CHERRYGROVE_CITY:
+	dw GearWildName_CHERRYGROVE_CITY
+	db 4
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_CHERRYGROVE_CITY)
+	dw GearWildWater_CHERRYGROVE_CITY + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_CHERRYGROVE_CITY:
+	db "CHERRYGROVE@"
+
+GearWild_LANDMARK_ROUTE_30:
+	dw GearWildLandName_LANDMARK_ROUTE_30
+	db 1
+	dw GearWildMap_ROUTE_30
+GearWildLandName_LANDMARK_ROUTE_30:
+	db "ROUTE 30@"
+
+GearWildMap_ROUTE_30:
+	dw GearWildName_ROUTE_30
+	db 7
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_30)
+	dw GearWildGrass_ROUTE_30 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_30)
+	dw GearWildWater_ROUTE_30 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Canyon)
+	dw TreeMonSet_Canyon
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Canyon)
+	dw TreeMonSet_Canyon.Rare
+GearWildName_ROUTE_30:
+	db "ROUTE 30@"
+
+GearWild_LANDMARK_ROUTE_31:
+	dw GearWildLandName_LANDMARK_ROUTE_31
+	db 1
+	dw GearWildMap_ROUTE_31
+GearWildLandName_LANDMARK_ROUTE_31:
+	db "ROUTE 31@"
+
+GearWildMap_ROUTE_31:
+	dw GearWildName_ROUTE_31
+	db 7
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_31)
+	dw GearWildGrass_ROUTE_31 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_31)
+	dw GearWildWater_ROUTE_31 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Canyon)
+	dw TreeMonSet_Canyon
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Canyon)
+	dw TreeMonSet_Canyon.Rare
+GearWildName_ROUTE_31:
+	db "ROUTE 31@"
+
+GearWild_LANDMARK_VIOLET_CITY:
+	dw GearWildLandName_LANDMARK_VIOLET_CITY
+	db 1
+	dw GearWildMap_VIOLET_CITY
+GearWildLandName_LANDMARK_VIOLET_CITY:
+	db "VIOLET CITY@"
+
+GearWildMap_VIOLET_CITY:
+	dw GearWildName_VIOLET_CITY
+	db 6
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_VIOLET_CITY)
+	dw GearWildWater_VIOLET_CITY + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_VIOLET_CITY:
+	db "VIOLET CITY@"
+
+GearWild_LANDMARK_SPROUT_TOWER:
+	dw GearWildLandName_LANDMARK_SPROUT_TOWER
+	db 2
+	dw GearWildMap_SPROUT_TOWER_2F
+	dw GearWildMap_SPROUT_TOWER_3F
+GearWildLandName_LANDMARK_SPROUT_TOWER:
+	db "SPROUT TOWER@"
+
+GearWildMap_SPROUT_TOWER_2F:
+	dw GearWildName_SPROUT_TOWER_2F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_SPROUT_TOWER_2F)
+	dw GearWildGrass_SPROUT_TOWER_2F + 5
+GearWildName_SPROUT_TOWER_2F:
+	db "2F@"
+
+GearWildMap_SPROUT_TOWER_3F:
+	dw GearWildName_SPROUT_TOWER_3F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_SPROUT_TOWER_3F)
+	dw GearWildGrass_SPROUT_TOWER_3F + 5
+GearWildName_SPROUT_TOWER_3F:
+	db "3F@"
+
+GearWild_LANDMARK_ROUTE_32:
+	dw GearWildLandName_LANDMARK_ROUTE_32
+	db 1
+	dw GearWildMap_ROUTE_32
+GearWildLandName_LANDMARK_ROUTE_32:
+	db "ROUTE 32@"
+
+GearWildMap_ROUTE_32:
+	dw GearWildName_ROUTE_32
+	db 10
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_32)
+	dw GearWildGrass_ROUTE_32 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_32)
+	dw GearWildWater_ROUTE_32 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_QWILFISH - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_QWILFISH - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_QWILFISH - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_OLD_ROD_SWARM
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_QWILFISH_SWARM - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD_SWARM
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_QWILFISH_SWARM - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD_SWARM
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_QWILFISH_SWARM - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_ROUTE_32:
+	db "ROUTE 32@"
+
+GearWild_LANDMARK_RUINS_OF_ALPH:
+	dw GearWildLandName_LANDMARK_RUINS_OF_ALPH
+	db 2
+	dw GearWildMap_RUINS_OF_ALPH_OUTSIDE
+	dw GearWildMap_RUINS_OF_ALPH_INNER_CHAMBER
+GearWildLandName_LANDMARK_RUINS_OF_ALPH:
+	db "RUINS OF ALPH@"
+
+GearWildMap_RUINS_OF_ALPH_OUTSIDE:
+	dw GearWildName_RUINS_OF_ALPH_OUTSIDE
+	db 5
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_RUINS_OF_ALPH_OUTSIDE)
+	dw GearWildGrass_RUINS_OF_ALPH_OUTSIDE + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_RUINS_OF_ALPH_OUTSIDE)
+	dw GearWildWater_RUINS_OF_ALPH_OUTSIDE + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_RUINS_OF_ALPH_OUTSIDE:
+	db "OUTSIDE@"
+
+GearWildMap_RUINS_OF_ALPH_INNER_CHAMBER:
+	dw GearWildName_RUINS_OF_ALPH_INNER_CHAMBER
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_RUINS_OF_ALPH_INNER_CHAMBER)
+	dw GearWildGrass_RUINS_OF_ALPH_INNER_CHAMBER + 5
+GearWildName_RUINS_OF_ALPH_INNER_CHAMBER:
+	db "INNER ROOM@"
+
+GearWild_LANDMARK_UNION_CAVE:
+	dw GearWildLandName_LANDMARK_UNION_CAVE
+	db 3
+	dw GearWildMap_UNION_CAVE_1F
+	dw GearWildMap_UNION_CAVE_B1F
+	dw GearWildMap_UNION_CAVE_B2F
+GearWildLandName_LANDMARK_UNION_CAVE:
+	db "UNION CAVE@"
+
+GearWildMap_UNION_CAVE_1F:
+	dw GearWildName_UNION_CAVE_1F
+	db 5
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_UNION_CAVE_1F)
+	dw GearWildGrass_UNION_CAVE_1F + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_UNION_CAVE_1F)
+	dw GearWildWater_UNION_CAVE_1F + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_UNION_CAVE_1F:
+	db "1F@"
+
+GearWildMap_UNION_CAVE_B1F:
+	dw GearWildName_UNION_CAVE_B1F
+	db 5
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_UNION_CAVE_B1F)
+	dw GearWildGrass_UNION_CAVE_B1F + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_UNION_CAVE_B1F)
+	dw GearWildWater_UNION_CAVE_B1F + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_UNION_CAVE_B1F:
+	db "B1F@"
+
+GearWildMap_UNION_CAVE_B2F:
+	dw GearWildName_UNION_CAVE_B2F
+	db 5
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_UNION_CAVE_B2F)
+	dw GearWildGrass_UNION_CAVE_B2F + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_UNION_CAVE_B2F)
+	dw GearWildWater_UNION_CAVE_B2F + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_UNION_CAVE_B2F:
+	db "B2F@"
+
+GearWild_LANDMARK_ROUTE_33:
+	dw GearWildLandName_LANDMARK_ROUTE_33
+	db 1
+	dw GearWildMap_ROUTE_33
+GearWildLandName_LANDMARK_ROUTE_33:
+	db "ROUTE 33@"
+
+GearWildMap_ROUTE_33:
+	dw GearWildName_ROUTE_33
+	db 3
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_33)
+	dw GearWildGrass_ROUTE_33 + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_ROUTE_33:
+	db "ROUTE 33@"
+
+GearWild_LANDMARK_AZALEA_TOWN:
+	dw GearWildLandName_LANDMARK_AZALEA_TOWN
+	db 1
+	dw GearWildMap_AZALEA_TOWN
+GearWildLandName_LANDMARK_AZALEA_TOWN:
+	db "AZALEA TOWN@"
+
+GearWildMap_AZALEA_TOWN:
+	dw GearWildName_AZALEA_TOWN
+	db 2
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_AZALEA_TOWN:
+	db "AZALEA TOWN@"
+
+GearWild_LANDMARK_SLOWPOKE_WELL:
+	dw GearWildLandName_LANDMARK_SLOWPOKE_WELL
+	db 2
+	dw GearWildMap_SLOWPOKE_WELL_B1F
+	dw GearWildMap_SLOWPOKE_WELL_B2F
+GearWildLandName_LANDMARK_SLOWPOKE_WELL:
+	db "SLOWPOKE WELL@"
+
+GearWildMap_SLOWPOKE_WELL_B1F:
+	dw GearWildName_SLOWPOKE_WELL_B1F
+	db 6
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_SLOWPOKE_WELL_B1F)
+	dw GearWildGrass_SLOWPOKE_WELL_B1F + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_SLOWPOKE_WELL_B1F)
+	dw GearWildWater_SLOWPOKE_WELL_B1F + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_ROCK_SMASH
+	db BANK(TreeMonSet_Rock)
+	dw TreeMonSet_Rock
+GearWildName_SLOWPOKE_WELL_B1F:
+	db "B1F@"
+
+GearWildMap_SLOWPOKE_WELL_B2F:
+	dw GearWildName_SLOWPOKE_WELL_B2F
+	db 5
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_SLOWPOKE_WELL_B2F)
+	dw GearWildGrass_SLOWPOKE_WELL_B2F + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_SLOWPOKE_WELL_B2F)
+	dw GearWildWater_SLOWPOKE_WELL_B2F + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_SLOWPOKE_WELL_B2F:
+	db "B2F@"
+
+GearWild_LANDMARK_ILEX_FOREST:
+	dw GearWildLandName_LANDMARK_ILEX_FOREST
+	db 1
+	dw GearWildMap_ILEX_FOREST
+GearWildLandName_LANDMARK_ILEX_FOREST:
+	db "ILEX FOREST@"
+
+GearWildMap_ILEX_FOREST:
+	dw GearWildName_ILEX_FOREST
+	db 7
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_ILEX_FOREST)
+	dw GearWildGrass_ILEX_FOREST + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ILEX_FOREST)
+	dw GearWildWater_ILEX_FOREST + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Forest)
+	dw TreeMonSet_Forest
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Forest)
+	dw TreeMonSet_Forest.Rare
+GearWildName_ILEX_FOREST:
+	db "ILEX FOREST@"
+
+GearWild_LANDMARK_ROUTE_34:
+	dw GearWildLandName_LANDMARK_ROUTE_34
+	db 1
+	dw GearWildMap_ROUTE_34
+GearWildLandName_LANDMARK_ROUTE_34:
+	db "ROUTE 34@"
+
+GearWildMap_ROUTE_34:
+	dw GearWildName_ROUTE_34
+	db 7
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_34)
+	dw GearWildGrass_ROUTE_34 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_34)
+	dw GearWildWater_ROUTE_34 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route.Rare
+GearWildName_ROUTE_34:
+	db "ROUTE 34@"
+
+GearWild_LANDMARK_GOLDENROD_CITY:
+	dw GearWildLandName_LANDMARK_GOLDENROD_CITY
+	db 1
+	dw GearWildMap_GOLDENROD_CITY
+GearWildLandName_LANDMARK_GOLDENROD_CITY:
+	db "GOLDENROD CITY@"
+
+GearWildMap_GOLDENROD_CITY:
+	dw GearWildName_GOLDENROD_CITY
+	db 2
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_GOLDENROD_CITY:
+	db "GOLDENROD CI@"
+
+GearWild_LANDMARK_ROUTE_35:
+	dw GearWildLandName_LANDMARK_ROUTE_35
+	db 1
+	dw GearWildMap_ROUTE_35
+GearWildLandName_LANDMARK_ROUTE_35:
+	db "ROUTE 35@"
+
+GearWildMap_ROUTE_35:
+	dw GearWildName_ROUTE_35
+	db 8
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_35)
+	dw GearWildGrass_ROUTE_35 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_35)
+	dw GearWildWater_ROUTE_35 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route.Rare
+	db GEAR_WILD_GRASS_SWARM
+	db BANK(GearWildSwarm_ROUTE_35)
+	dw GearWildSwarm_ROUTE_35 + 5
+GearWildName_ROUTE_35:
+	db "ROUTE 35@"
+
+GearWild_LANDMARK_NATIONAL_PARK:
+	dw GearWildLandName_LANDMARK_NATIONAL_PARK
+	db 2
+	dw GearWildMap_NATIONAL_PARK
+	dw GearWildMap_NATIONAL_PARK_BUG_CONTEST
+GearWildLandName_LANDMARK_NATIONAL_PARK:
+	db "NATIONAL PARK@"
+
+GearWildMap_NATIONAL_PARK:
+	dw GearWildName_NATIONAL_PARK
+	db 1
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_NATIONAL_PARK)
+	dw GearWildGrass_NATIONAL_PARK + 5
+GearWildName_NATIONAL_PARK:
+	db "OUTSIDE@"
+
+GearWildMap_NATIONAL_PARK_BUG_CONTEST:
+	dw GearWildName_NATIONAL_PARK_BUG_CONTEST
+	db 1
+	db GEAR_WILD_CONTEST
+	db BANK(ContestMons)
+	dw ContestMons
+GearWildName_NATIONAL_PARK_BUG_CONTEST:
+	db "BUG CONTEST@"
+
+GearWild_LANDMARK_ROUTE_36:
+	dw GearWildLandName_LANDMARK_ROUTE_36
+	db 1
+	dw GearWildMap_ROUTE_36
+GearWildLandName_LANDMARK_ROUTE_36:
+	db "ROUTE 36@"
+
+GearWildMap_ROUTE_36:
+	dw GearWildName_ROUTE_36
+	db 6
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_36)
+	dw GearWildGrass_ROUTE_36 + 5
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route.Rare
+GearWildName_ROUTE_36:
+	db "ROUTE 36@"
+
+GearWild_LANDMARK_ROUTE_37:
+	dw GearWildLandName_LANDMARK_ROUTE_37
+	db 1
+	dw GearWildMap_ROUTE_37
+GearWildLandName_LANDMARK_ROUTE_37:
+	db "ROUTE 37@"
+
+GearWildMap_ROUTE_37:
+	dw GearWildName_ROUTE_37
+	db 3
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_37)
+	dw GearWildGrass_ROUTE_37 + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route.Rare
+GearWildName_ROUTE_37:
+	db "ROUTE 37@"
+
+GearWild_LANDMARK_ECRUTEAK_CITY:
+	dw GearWildLandName_LANDMARK_ECRUTEAK_CITY
+	db 1
+	dw GearWildMap_ECRUTEAK_CITY
+GearWildLandName_LANDMARK_ECRUTEAK_CITY:
+	db "ECRUTEAK CITY@"
+
+GearWildMap_ECRUTEAK_CITY:
+	dw GearWildName_ECRUTEAK_CITY
+	db 6
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ECRUTEAK_CITY)
+	dw GearWildWater_ECRUTEAK_CITY + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_ECRUTEAK_CITY:
+	db "ECRUTEAK CIT@"
+
+GearWild_LANDMARK_TIN_TOWER:
+	dw GearWildLandName_LANDMARK_TIN_TOWER
+	db 8
+	dw GearWildMap_TIN_TOWER_2F
+	dw GearWildMap_TIN_TOWER_3F
+	dw GearWildMap_TIN_TOWER_4F
+	dw GearWildMap_TIN_TOWER_5F
+	dw GearWildMap_TIN_TOWER_6F
+	dw GearWildMap_TIN_TOWER_7F
+	dw GearWildMap_TIN_TOWER_8F
+	dw GearWildMap_TIN_TOWER_9F
+GearWildLandName_LANDMARK_TIN_TOWER:
+	db "TIN TOWER@"
+
+GearWildMap_TIN_TOWER_2F:
+	dw GearWildName_TIN_TOWER_2F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_TIN_TOWER_2F)
+	dw GearWildGrass_TIN_TOWER_2F + 5
+GearWildName_TIN_TOWER_2F:
+	db "2F@"
+
+GearWildMap_TIN_TOWER_3F:
+	dw GearWildName_TIN_TOWER_3F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_TIN_TOWER_3F)
+	dw GearWildGrass_TIN_TOWER_3F + 5
+GearWildName_TIN_TOWER_3F:
+	db "3F@"
+
+GearWildMap_TIN_TOWER_4F:
+	dw GearWildName_TIN_TOWER_4F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_TIN_TOWER_4F)
+	dw GearWildGrass_TIN_TOWER_4F + 5
+GearWildName_TIN_TOWER_4F:
+	db "4F@"
+
+GearWildMap_TIN_TOWER_5F:
+	dw GearWildName_TIN_TOWER_5F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_TIN_TOWER_5F)
+	dw GearWildGrass_TIN_TOWER_5F + 5
+GearWildName_TIN_TOWER_5F:
+	db "5F@"
+
+GearWildMap_TIN_TOWER_6F:
+	dw GearWildName_TIN_TOWER_6F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_TIN_TOWER_6F)
+	dw GearWildGrass_TIN_TOWER_6F + 5
+GearWildName_TIN_TOWER_6F:
+	db "6F@"
+
+GearWildMap_TIN_TOWER_7F:
+	dw GearWildName_TIN_TOWER_7F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_TIN_TOWER_7F)
+	dw GearWildGrass_TIN_TOWER_7F + 5
+GearWildName_TIN_TOWER_7F:
+	db "7F@"
+
+GearWildMap_TIN_TOWER_8F:
+	dw GearWildName_TIN_TOWER_8F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_TIN_TOWER_8F)
+	dw GearWildGrass_TIN_TOWER_8F + 5
+GearWildName_TIN_TOWER_8F:
+	db "8F@"
+
+GearWildMap_TIN_TOWER_9F:
+	dw GearWildName_TIN_TOWER_9F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_TIN_TOWER_9F)
+	dw GearWildGrass_TIN_TOWER_9F + 5
+GearWildName_TIN_TOWER_9F:
+	db "9F@"
+
+GearWild_LANDMARK_BURNED_TOWER:
+	dw GearWildLandName_LANDMARK_BURNED_TOWER
+	db 2
+	dw GearWildMap_BURNED_TOWER_1F
+	dw GearWildMap_BURNED_TOWER_B1F
+GearWildLandName_LANDMARK_BURNED_TOWER:
+	db "BURNED TOWER@"
+
+GearWildMap_BURNED_TOWER_1F:
+	dw GearWildName_BURNED_TOWER_1F
+	db 2
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_BURNED_TOWER_1F)
+	dw GearWildGrass_BURNED_TOWER_1F + 5
+	db GEAR_WILD_ROCK_SMASH
+	db BANK(TreeMonSet_Rock)
+	dw TreeMonSet_Rock
+GearWildName_BURNED_TOWER_1F:
+	db "1F@"
+
+GearWildMap_BURNED_TOWER_B1F:
+	dw GearWildName_BURNED_TOWER_B1F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_BURNED_TOWER_B1F)
+	dw GearWildGrass_BURNED_TOWER_B1F + 5
+GearWildName_BURNED_TOWER_B1F:
+	db "B1F@"
+
+GearWild_LANDMARK_ROUTE_38:
+	dw GearWildLandName_LANDMARK_ROUTE_38
+	db 1
+	dw GearWildMap_ROUTE_38
+GearWildLandName_LANDMARK_ROUTE_38:
+	db "ROUTE 38@"
+
+GearWildMap_ROUTE_38:
+	dw GearWildName_ROUTE_38
+	db 6
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_38)
+	dw GearWildGrass_ROUTE_38 + 5
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route.Rare
+GearWildName_ROUTE_38:
+	db "ROUTE 38@"
+
+GearWild_LANDMARK_ROUTE_39:
+	dw GearWildLandName_LANDMARK_ROUTE_39
+	db 1
+	dw GearWildMap_ROUTE_39
+GearWildLandName_LANDMARK_ROUTE_39:
+	db "ROUTE 39@"
+
+GearWildMap_ROUTE_39:
+	dw GearWildName_ROUTE_39
+	db 3
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_39)
+	dw GearWildGrass_ROUTE_39 + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route.Rare
+GearWildName_ROUTE_39:
+	db "ROUTE 39@"
+
+GearWild_LANDMARK_OLIVINE_CITY:
+	dw GearWildLandName_LANDMARK_OLIVINE_CITY
+	db 2
+	dw GearWildMap_OLIVINE_CITY
+	dw GearWildMap_OLIVINE_PORT
+GearWildLandName_LANDMARK_OLIVINE_CITY:
+	db "OLIVINE CITY@"
+
+GearWildMap_OLIVINE_CITY:
+	dw GearWildName_OLIVINE_CITY
+	db 6
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_OLIVINE_CITY)
+	dw GearWildWater_OLIVINE_CITY + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_OLIVINE_CITY:
+	db "OUTSIDE@"
+
+GearWildMap_OLIVINE_PORT:
+	dw GearWildName_OLIVINE_PORT
+	db 4
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_OLIVINE_PORT)
+	dw GearWildWater_OLIVINE_PORT + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_OLIVINE_PORT:
+	db "OLIVINE PORT@"
+
+GearWild_LANDMARK_BATTLE_TOWER:
+	dw GearWildLandName_LANDMARK_BATTLE_TOWER
+	db 1
+	dw GearWildMap_BATTLE_TOWER_OUTSIDE
+GearWildLandName_LANDMARK_BATTLE_TOWER:
+	db "BATTLE TOWER@"
+
+GearWildMap_BATTLE_TOWER_OUTSIDE:
+	dw GearWildName_BATTLE_TOWER_OUTSIDE
+	db 2
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Route)
+	dw TreeMonSet_Route.Rare
+GearWildName_BATTLE_TOWER_OUTSIDE:
+	db "OUTSIDE@"
+
+GearWild_LANDMARK_ROUTE_40:
+	dw GearWildLandName_LANDMARK_ROUTE_40
+	db 1
+	dw GearWildMap_ROUTE_40
+GearWildLandName_LANDMARK_ROUTE_40:
+	db "ROUTE 40@"
+
+GearWildMap_ROUTE_40:
+	dw GearWildName_ROUTE_40
+	db 7
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_40)
+	dw GearWildWater_ROUTE_40 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+	db GEAR_WILD_ROCK_SMASH
+	db BANK(TreeMonSet_Rock)
+	dw TreeMonSet_Rock
+GearWildName_ROUTE_40:
+	db "ROUTE 40@"
+
+GearWild_LANDMARK_WHIRL_ISLANDS:
+	dw GearWildLandName_LANDMARK_WHIRL_ISLANDS
+	db 8
+	dw GearWildMap_WHIRL_ISLAND_NW
+	dw GearWildMap_WHIRL_ISLAND_NE
+	dw GearWildMap_WHIRL_ISLAND_SW
+	dw GearWildMap_WHIRL_ISLAND_CAVE
+	dw GearWildMap_WHIRL_ISLAND_SE
+	dw GearWildMap_WHIRL_ISLAND_B1F
+	dw GearWildMap_WHIRL_ISLAND_B2F
+	dw GearWildMap_WHIRL_ISLAND_LUGIA_CHAMBER
+GearWildLandName_LANDMARK_WHIRL_ISLANDS:
+	db "WHIRL ISLANDS@"
+
+GearWildMap_WHIRL_ISLAND_NW:
+	dw GearWildName_WHIRL_ISLAND_NW
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_WHIRL_ISLAND_NW)
+	dw GearWildGrass_WHIRL_ISLAND_NW + 5
+GearWildName_WHIRL_ISLAND_NW:
+	db "NW@"
+
+GearWildMap_WHIRL_ISLAND_NE:
+	dw GearWildName_WHIRL_ISLAND_NE
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_WHIRL_ISLAND_NE)
+	dw GearWildGrass_WHIRL_ISLAND_NE + 5
+GearWildName_WHIRL_ISLAND_NE:
+	db "NE@"
+
+GearWildMap_WHIRL_ISLAND_SW:
+	dw GearWildName_WHIRL_ISLAND_SW
+	db 5
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_WHIRL_ISLAND_SW)
+	dw GearWildGrass_WHIRL_ISLAND_SW + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_WHIRL_ISLAND_SW)
+	dw GearWildWater_WHIRL_ISLAND_SW + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_WHIRLISLANDS - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_WHIRLISLANDS - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_WHIRLISLANDS - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_WHIRL_ISLAND_SW:
+	db "SW@"
+
+GearWildMap_WHIRL_ISLAND_CAVE:
+	dw GearWildName_WHIRL_ISLAND_CAVE
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_WHIRL_ISLAND_CAVE)
+	dw GearWildGrass_WHIRL_ISLAND_CAVE + 5
+GearWildName_WHIRL_ISLAND_CAVE:
+	db "CAVE@"
+
+GearWildMap_WHIRL_ISLAND_SE:
+	dw GearWildName_WHIRL_ISLAND_SE
+	db 4
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_WHIRL_ISLAND_SE)
+	dw GearWildGrass_WHIRL_ISLAND_SE + 5
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_WHIRLISLANDS - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_WHIRLISLANDS - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_WHIRLISLANDS - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_WHIRL_ISLAND_SE:
+	db "SE@"
+
+GearWildMap_WHIRL_ISLAND_B1F:
+	dw GearWildName_WHIRL_ISLAND_B1F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_WHIRL_ISLAND_B1F)
+	dw GearWildGrass_WHIRL_ISLAND_B1F + 5
+GearWildName_WHIRL_ISLAND_B1F:
+	db "B1F@"
+
+GearWildMap_WHIRL_ISLAND_B2F:
+	dw GearWildName_WHIRL_ISLAND_B2F
+	db 5
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_WHIRL_ISLAND_B2F)
+	dw GearWildGrass_WHIRL_ISLAND_B2F + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_WHIRL_ISLAND_B2F)
+	dw GearWildWater_WHIRL_ISLAND_B2F + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_WHIRLISLANDS - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_WHIRLISLANDS - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_WHIRLISLANDS - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_WHIRL_ISLAND_B2F:
+	db "B2F@"
+
+GearWildMap_WHIRL_ISLAND_LUGIA_CHAMBER:
+	dw GearWildName_WHIRL_ISLAND_LUGIA_CHAMBER
+	db 5
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_WHIRL_ISLAND_LUGIA_CHAMBER)
+	dw GearWildGrass_WHIRL_ISLAND_LUGIA_CHAMBER + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_WHIRL_ISLAND_LUGIA_CHAMBER)
+	dw GearWildWater_WHIRL_ISLAND_LUGIA_CHAMBER + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_WHIRLISLANDS - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_WHIRLISLANDS - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_WHIRLISLANDS - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_WHIRL_ISLAND_LUGIA_CHAMBER:
+	db "LUGIA ROOM@"
+
+GearWild_LANDMARK_ROUTE_41:
+	dw GearWildLandName_LANDMARK_ROUTE_41
+	db 1
+	dw GearWildMap_ROUTE_41
+GearWildLandName_LANDMARK_ROUTE_41:
+	db "ROUTE 41@"
+
+GearWildMap_ROUTE_41:
+	dw GearWildName_ROUTE_41
+	db 6
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_41)
+	dw GearWildWater_ROUTE_41 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_ROUTE_41:
+	db "ROUTE 41@"
+
+GearWild_LANDMARK_CIANWOOD_CITY:
+	dw GearWildLandName_LANDMARK_CIANWOOD_CITY
+	db 1
+	dw GearWildMap_CIANWOOD_CITY
+GearWildLandName_LANDMARK_CIANWOOD_CITY:
+	db "CIANWOOD CITY@"
+
+GearWildMap_CIANWOOD_CITY:
+	dw GearWildName_CIANWOOD_CITY
+	db 7
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_CIANWOOD_CITY)
+	dw GearWildWater_CIANWOOD_CITY + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+	db GEAR_WILD_ROCK_SMASH
+	db BANK(TreeMonSet_Rock)
+	dw TreeMonSet_Rock
+GearWildName_CIANWOOD_CITY:
+	db "CIANWOOD CIT@"
+
+GearWild_LANDMARK_ROUTE_42:
+	dw GearWildLandName_LANDMARK_ROUTE_42
+	db 1
+	dw GearWildMap_ROUTE_42
+GearWildLandName_LANDMARK_ROUTE_42:
+	db "ROUTE 42@"
+
+GearWildMap_ROUTE_42:
+	dw GearWildName_ROUTE_42
+	db 7
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_42)
+	dw GearWildGrass_ROUTE_42 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_42)
+	dw GearWildWater_ROUTE_42 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_ROUTE_42:
+	db "ROUTE 42@"
+
+GearWild_LANDMARK_MT_MORTAR:
+	dw GearWildLandName_LANDMARK_MT_MORTAR
+	db 4
+	dw GearWildMap_MOUNT_MORTAR_1F_OUTSIDE
+	dw GearWildMap_MOUNT_MORTAR_1F_INSIDE
+	dw GearWildMap_MOUNT_MORTAR_2F_INSIDE
+	dw GearWildMap_MOUNT_MORTAR_B1F
+GearWildLandName_LANDMARK_MT_MORTAR:
+	db "MT MORTAR@"
+
+GearWildMap_MOUNT_MORTAR_1F_OUTSIDE:
+	dw GearWildName_MOUNT_MORTAR_1F_OUTSIDE
+	db 5
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_MOUNT_MORTAR_1F_OUTSIDE)
+	dw GearWildGrass_MOUNT_MORTAR_1F_OUTSIDE + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_MOUNT_MORTAR_1F_OUTSIDE)
+	dw GearWildWater_MOUNT_MORTAR_1F_OUTSIDE + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_MOUNT_MORTAR_1F_OUTSIDE:
+	db "1F OUTSIDE@"
+
+GearWildMap_MOUNT_MORTAR_1F_INSIDE:
+	dw GearWildName_MOUNT_MORTAR_1F_INSIDE
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_MOUNT_MORTAR_1F_INSIDE)
+	dw GearWildGrass_MOUNT_MORTAR_1F_INSIDE + 5
+GearWildName_MOUNT_MORTAR_1F_INSIDE:
+	db "1F INSIDE@"
+
+GearWildMap_MOUNT_MORTAR_2F_INSIDE:
+	dw GearWildName_MOUNT_MORTAR_2F_INSIDE
+	db 5
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_MOUNT_MORTAR_2F_INSIDE)
+	dw GearWildGrass_MOUNT_MORTAR_2F_INSIDE + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_MOUNT_MORTAR_2F_INSIDE)
+	dw GearWildWater_MOUNT_MORTAR_2F_INSIDE + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_MOUNT_MORTAR_2F_INSIDE:
+	db "2F INSIDE@"
+
+GearWildMap_MOUNT_MORTAR_B1F:
+	dw GearWildName_MOUNT_MORTAR_B1F
+	db 5
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_MOUNT_MORTAR_B1F)
+	dw GearWildGrass_MOUNT_MORTAR_B1F + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_MOUNT_MORTAR_B1F)
+	dw GearWildWater_MOUNT_MORTAR_B1F + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_MOUNT_MORTAR_B1F:
+	db "B1F@"
+
+GearWild_LANDMARK_MAHOGANY_TOWN:
+	dw GearWildLandName_LANDMARK_MAHOGANY_TOWN
+	db 1
+	dw GearWildMap_MAHOGANY_TOWN
+GearWildLandName_LANDMARK_MAHOGANY_TOWN:
+	db "MAHOGANY TOWN@"
+
+GearWildMap_MAHOGANY_TOWN:
+	dw GearWildName_MAHOGANY_TOWN
+	db 2
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_MAHOGANY_TOWN:
+	db "MAHOGANY TOW@"
+
+GearWild_LANDMARK_ROUTE_43:
+	dw GearWildLandName_LANDMARK_ROUTE_43
+	db 1
+	dw GearWildMap_ROUTE_43
+GearWildLandName_LANDMARK_ROUTE_43:
+	db "ROUTE 43@"
+
+GearWildMap_ROUTE_43:
+	dw GearWildName_ROUTE_43
+	db 7
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_43)
+	dw GearWildGrass_ROUTE_43 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_43)
+	dw GearWildWater_ROUTE_43 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_ROUTE_43:
+	db "ROUTE 43@"
+
+GearWild_LANDMARK_LAKE_OF_RAGE:
+	dw GearWildLandName_LANDMARK_LAKE_OF_RAGE
+	db 1
+	dw GearWildMap_LAKE_OF_RAGE
+GearWildLandName_LANDMARK_LAKE_OF_RAGE:
+	db "LAKE OF RAGE@"
+
+GearWildMap_LAKE_OF_RAGE:
+	dw GearWildName_LAKE_OF_RAGE
+	db 6
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_LAKE_OF_RAGE)
+	dw GearWildWater_LAKE_OF_RAGE + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_GYARADOS - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_GYARADOS - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_GYARADOS - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_LAKE_OF_RAGE:
+	db "LAKE OF RAGE@"
+
+GearWild_LANDMARK_ROUTE_44:
+	dw GearWildLandName_LANDMARK_ROUTE_44
+	db 1
+	dw GearWildMap_ROUTE_44
+GearWildLandName_LANDMARK_ROUTE_44:
+	db "ROUTE 44@"
+
+GearWildMap_ROUTE_44:
+	dw GearWildName_ROUTE_44
+	db 7
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_44)
+	dw GearWildGrass_ROUTE_44 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_44)
+	dw GearWildWater_ROUTE_44 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_ROUTE_44:
+	db "ROUTE 44@"
+
+GearWild_LANDMARK_ICE_PATH:
+	dw GearWildLandName_LANDMARK_ICE_PATH
+	db 5
+	dw GearWildMap_ICE_PATH_1F
+	dw GearWildMap_ICE_PATH_B1F
+	dw GearWildMap_ICE_PATH_B2F_MAHOGANY_SIDE
+	dw GearWildMap_ICE_PATH_B2F_BLACKTHORN_SIDE
+	dw GearWildMap_ICE_PATH_B3F
+GearWildLandName_LANDMARK_ICE_PATH:
+	db "ICE PATH@"
+
+GearWildMap_ICE_PATH_1F:
+	dw GearWildName_ICE_PATH_1F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_ICE_PATH_1F)
+	dw GearWildGrass_ICE_PATH_1F + 5
+GearWildName_ICE_PATH_1F:
+	db "1F@"
+
+GearWildMap_ICE_PATH_B1F:
+	dw GearWildName_ICE_PATH_B1F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_ICE_PATH_B1F)
+	dw GearWildGrass_ICE_PATH_B1F + 5
+GearWildName_ICE_PATH_B1F:
+	db "B1F@"
+
+GearWildMap_ICE_PATH_B2F_MAHOGANY_SIDE:
+	dw GearWildName_ICE_PATH_B2F_MAHOGANY_SIDE
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_ICE_PATH_B2F_MAHOGANY_SIDE)
+	dw GearWildGrass_ICE_PATH_B2F_MAHOGANY_SIDE + 5
+GearWildName_ICE_PATH_B2F_MAHOGANY_SIDE:
+	db "B2F MAHOGANY@"
+
+GearWildMap_ICE_PATH_B2F_BLACKTHORN_SIDE:
+	dw GearWildName_ICE_PATH_B2F_BLACKTHORN_SIDE
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_ICE_PATH_B2F_BLACKTHORN_SIDE)
+	dw GearWildGrass_ICE_PATH_B2F_BLACKTHORN_SIDE + 5
+GearWildName_ICE_PATH_B2F_BLACKTHORN_SIDE:
+	db "B2F BLACKTH.@"
+
+GearWildMap_ICE_PATH_B3F:
+	dw GearWildName_ICE_PATH_B3F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_ICE_PATH_B3F)
+	dw GearWildGrass_ICE_PATH_B3F + 5
+GearWildName_ICE_PATH_B3F:
+	db "B3F@"
+
+GearWild_LANDMARK_BLACKTHORN_CITY:
+	dw GearWildLandName_LANDMARK_BLACKTHORN_CITY
+	db 1
+	dw GearWildMap_BLACKTHORN_CITY
+GearWildLandName_LANDMARK_BLACKTHORN_CITY:
+	db "BLACKTHORN CITY@"
+
+GearWildMap_BLACKTHORN_CITY:
+	dw GearWildName_BLACKTHORN_CITY
+	db 6
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_BLACKTHORN_CITY)
+	dw GearWildWater_BLACKTHORN_CITY + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_BLACKTHORN_CITY:
+	db "BLACKTHORN C@"
+
+GearWild_LANDMARK_DRAGONS_DEN:
+	dw GearWildLandName_LANDMARK_DRAGONS_DEN
+	db 1
+	dw GearWildMap_DRAGONS_DEN_B1F
+GearWildLandName_LANDMARK_DRAGONS_DEN:
+	db "DRAGONS DEN@"
+
+GearWildMap_DRAGONS_DEN_B1F:
+	dw GearWildName_DRAGONS_DEN_B1F
+	db 4
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_DRAGONS_DEN_B1F)
+	dw GearWildWater_DRAGONS_DEN_B1F + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_DRATINI - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_DRATINI - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_DRATINI - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_DRAGONS_DEN_B1F:
+	db "B1F@"
+
+GearWild_LANDMARK_ROUTE_45:
+	dw GearWildLandName_LANDMARK_ROUTE_45
+	db 1
+	dw GearWildMap_ROUTE_45
+GearWildLandName_LANDMARK_ROUTE_45:
+	db "ROUTE 45@"
+
+GearWildMap_ROUTE_45:
+	dw GearWildName_ROUTE_45
+	db 7
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_45)
+	dw GearWildGrass_ROUTE_45 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_45)
+	dw GearWildWater_ROUTE_45 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_DRATINI_2 - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_DRATINI_2 - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_DRATINI_2 - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_ROUTE_45:
+	db "ROUTE 45@"
+
+GearWild_LANDMARK_DARK_CAVE:
+	dw GearWildLandName_LANDMARK_DARK_CAVE
+	db 2
+	dw GearWildMap_DARK_CAVE_VIOLET_ENTRANCE
+	dw GearWildMap_DARK_CAVE_BLACKTHORN_ENTRANCE
+GearWildLandName_LANDMARK_DARK_CAVE:
+	db "DARK CAVE@"
+
+GearWildMap_DARK_CAVE_VIOLET_ENTRANCE:
+	dw GearWildName_DARK_CAVE_VIOLET_ENTRANCE
+	db 7
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_DARK_CAVE_VIOLET_ENTRANCE)
+	dw GearWildGrass_DARK_CAVE_VIOLET_ENTRANCE + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_DARK_CAVE_VIOLET_ENTRANCE)
+	dw GearWildWater_DARK_CAVE_VIOLET_ENTRANCE + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_ROCK_SMASH
+	db BANK(TreeMonSet_Rock)
+	dw TreeMonSet_Rock
+	db GEAR_WILD_GRASS_SWARM
+	db BANK(GearWildSwarm_DARK_CAVE_VIOLET_ENTRANCE)
+	dw GearWildSwarm_DARK_CAVE_VIOLET_ENTRANCE + 5
+GearWildName_DARK_CAVE_VIOLET_ENTRANCE:
+	db "VIOLET ENTRY@"
+
+GearWildMap_DARK_CAVE_BLACKTHORN_ENTRANCE:
+	dw GearWildName_DARK_CAVE_BLACKTHORN_ENTRANCE
+	db 5
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_DARK_CAVE_BLACKTHORN_ENTRANCE)
+	dw GearWildGrass_DARK_CAVE_BLACKTHORN_ENTRANCE + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_DARK_CAVE_BLACKTHORN_ENTRANCE)
+	dw GearWildWater_DARK_CAVE_BLACKTHORN_ENTRANCE + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_DARK_CAVE_BLACKTHORN_ENTRANCE:
+	db "BLACKTH. ENT@"
+
+GearWild_LANDMARK_ROUTE_46:
+	dw GearWildLandName_LANDMARK_ROUTE_46
+	db 1
+	dw GearWildMap_ROUTE_46
+GearWildLandName_LANDMARK_ROUTE_46:
+	db "ROUTE 46@"
+
+GearWildMap_ROUTE_46:
+	dw GearWildName_ROUTE_46
+	db 3
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_46)
+	dw GearWildGrass_ROUTE_46 + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_ROUTE_46:
+	db "ROUTE 46@"
+
+GearWild_LANDMARK_SILVER_CAVE:
+	dw GearWildLandName_LANDMARK_SILVER_CAVE
+	db 5
+	dw GearWildMap_SILVER_CAVE_ROOM_1
+	dw GearWildMap_SILVER_CAVE_ROOM_2
+	dw GearWildMap_SILVER_CAVE_ROOM_3
+	dw GearWildMap_SILVER_CAVE_ITEM_ROOMS
+	dw GearWildMap_SILVER_CAVE_OUTSIDE
+GearWildLandName_LANDMARK_SILVER_CAVE:
+	db "SILVER CAVE@"
+
+GearWildMap_SILVER_CAVE_ROOM_1:
+	dw GearWildName_SILVER_CAVE_ROOM_1
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_SILVER_CAVE_ROOM_1)
+	dw GearWildGrass_SILVER_CAVE_ROOM_1 + 5
+GearWildName_SILVER_CAVE_ROOM_1:
+	db "ROOM 1@"
+
+GearWildMap_SILVER_CAVE_ROOM_2:
+	dw GearWildName_SILVER_CAVE_ROOM_2
+	db 5
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_SILVER_CAVE_ROOM_2)
+	dw GearWildGrass_SILVER_CAVE_ROOM_2 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_SILVER_CAVE_ROOM_2)
+	dw GearWildWater_SILVER_CAVE_ROOM_2 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_SILVER_CAVE_ROOM_2:
+	db "ROOM 2@"
+
+GearWildMap_SILVER_CAVE_ROOM_3:
+	dw GearWildName_SILVER_CAVE_ROOM_3
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_SILVER_CAVE_ROOM_3)
+	dw GearWildGrass_SILVER_CAVE_ROOM_3 + 5
+GearWildName_SILVER_CAVE_ROOM_3:
+	db "ROOM 3@"
+
+GearWildMap_SILVER_CAVE_ITEM_ROOMS:
+	dw GearWildName_SILVER_CAVE_ITEM_ROOMS
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_SILVER_CAVE_ITEM_ROOMS)
+	dw GearWildGrass_SILVER_CAVE_ITEM_ROOMS + 5
+GearWildName_SILVER_CAVE_ITEM_ROOMS:
+	db "ITEM ROOMS@"
+
+GearWildMap_SILVER_CAVE_OUTSIDE:
+	dw GearWildName_SILVER_CAVE_OUTSIDE
+	db 7
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_SILVER_CAVE_OUTSIDE)
+	dw GearWildGrass_SILVER_CAVE_OUTSIDE + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_SILVER_CAVE_OUTSIDE)
+	dw GearWildWater_SILVER_CAVE_OUTSIDE + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_SILVER_CAVE_OUTSIDE:
+	db "OUTSIDE@"
+
+GearWild_LANDMARK_PALLET_TOWN:
+	dw GearWildLandName_LANDMARK_PALLET_TOWN
+	db 1
+	dw GearWildMap_PALLET_TOWN
+GearWildLandName_LANDMARK_PALLET_TOWN:
+	db "PALLET TOWN@"
+
+GearWildMap_PALLET_TOWN:
+	dw GearWildName_PALLET_TOWN
+	db 4
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_PALLET_TOWN)
+	dw GearWildWater_PALLET_TOWN + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_PALLET_TOWN:
+	db "PALLET TOWN@"
+
+GearWild_LANDMARK_ROUTE_1:
+	dw GearWildLandName_LANDMARK_ROUTE_1
+	db 1
+	dw GearWildMap_ROUTE_1
+GearWildLandName_LANDMARK_ROUTE_1:
+	db "ROUTE 1@"
+
+GearWildMap_ROUTE_1:
+	dw GearWildName_ROUTE_1
+	db 1
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_1)
+	dw GearWildGrass_ROUTE_1 + 5
+GearWildName_ROUTE_1:
+	db "ROUTE 1@"
+
+GearWild_LANDMARK_VIRIDIAN_CITY:
+	dw GearWildLandName_LANDMARK_VIRIDIAN_CITY
+	db 1
+	dw GearWildMap_VIRIDIAN_CITY
+GearWildLandName_LANDMARK_VIRIDIAN_CITY:
+	db "VIRIDIAN CITY@"
+
+GearWildMap_VIRIDIAN_CITY:
+	dw GearWildName_VIRIDIAN_CITY
+	db 4
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_VIRIDIAN_CITY)
+	dw GearWildWater_VIRIDIAN_CITY + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_VIRIDIAN_CITY:
+	db "VIRIDIAN CIT@"
+
+GearWild_LANDMARK_ROUTE_2:
+	dw GearWildLandName_LANDMARK_ROUTE_2
+	db 1
+	dw GearWildMap_ROUTE_2
+GearWildLandName_LANDMARK_ROUTE_2:
+	db "ROUTE 2@"
+
+GearWildMap_ROUTE_2:
+	dw GearWildName_ROUTE_2
+	db 1
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_2)
+	dw GearWildGrass_ROUTE_2 + 5
+GearWildName_ROUTE_2:
+	db "ROUTE 2@"
+
+GearWild_LANDMARK_ROUTE_3:
+	dw GearWildLandName_LANDMARK_ROUTE_3
+	db 1
+	dw GearWildMap_ROUTE_3
+GearWildLandName_LANDMARK_ROUTE_3:
+	db "ROUTE 3@"
+
+GearWildMap_ROUTE_3:
+	dw GearWildName_ROUTE_3
+	db 1
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_3)
+	dw GearWildGrass_ROUTE_3 + 5
+GearWildName_ROUTE_3:
+	db "ROUTE 3@"
+
+GearWild_LANDMARK_MT_MOON:
+	dw GearWildLandName_LANDMARK_MT_MOON
+	db 1
+	dw GearWildMap_MOUNT_MOON
+GearWildLandName_LANDMARK_MT_MOON:
+	db "MT MOON@"
+
+GearWildMap_MOUNT_MOON:
+	dw GearWildName_MOUNT_MOON
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_MOUNT_MOON)
+	dw GearWildGrass_MOUNT_MOON + 5
+GearWildName_MOUNT_MOON:
+	db "MOUNT MOON@"
+
+GearWild_LANDMARK_ROUTE_4:
+	dw GearWildLandName_LANDMARK_ROUTE_4
+	db 1
+	dw GearWildMap_ROUTE_4
+GearWildLandName_LANDMARK_ROUTE_4:
+	db "ROUTE 4@"
+
+GearWildMap_ROUTE_4:
+	dw GearWildName_ROUTE_4
+	db 2
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_4)
+	dw GearWildGrass_ROUTE_4 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_4)
+	dw GearWildWater_ROUTE_4 + 3
+GearWildName_ROUTE_4:
+	db "ROUTE 4@"
+
+GearWild_LANDMARK_CERULEAN_CITY:
+	dw GearWildLandName_LANDMARK_CERULEAN_CITY
+	db 1
+	dw GearWildMap_CERULEAN_CITY
+GearWildLandName_LANDMARK_CERULEAN_CITY:
+	db "CERULEAN CITY@"
+
+GearWildMap_CERULEAN_CITY:
+	dw GearWildName_CERULEAN_CITY
+	db 1
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_CERULEAN_CITY)
+	dw GearWildWater_CERULEAN_CITY + 3
+GearWildName_CERULEAN_CITY:
+	db "CERULEAN CIT@"
+
+GearWild_LANDMARK_ROUTE_24:
+	dw GearWildLandName_LANDMARK_ROUTE_24
+	db 1
+	dw GearWildMap_ROUTE_24
+GearWildLandName_LANDMARK_ROUTE_24:
+	db "ROUTE 24@"
+
+GearWildMap_ROUTE_24:
+	dw GearWildName_ROUTE_24
+	db 5
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_24)
+	dw GearWildGrass_ROUTE_24 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_24)
+	dw GearWildWater_ROUTE_24 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROUTE_24:
+	db "ROUTE 24@"
+
+GearWild_LANDMARK_ROUTE_25:
+	dw GearWildLandName_LANDMARK_ROUTE_25
+	db 1
+	dw GearWildMap_ROUTE_25
+GearWildLandName_LANDMARK_ROUTE_25:
+	db "ROUTE 25@"
+
+GearWildMap_ROUTE_25:
+	dw GearWildName_ROUTE_25
+	db 5
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_25)
+	dw GearWildGrass_ROUTE_25 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_25)
+	dw GearWildWater_ROUTE_25 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROUTE_25:
+	db "ROUTE 25@"
+
+GearWild_LANDMARK_ROUTE_5:
+	dw GearWildLandName_LANDMARK_ROUTE_5
+	db 1
+	dw GearWildMap_ROUTE_5
+GearWildLandName_LANDMARK_ROUTE_5:
+	db "ROUTE 5@"
+
+GearWildMap_ROUTE_5:
+	dw GearWildName_ROUTE_5
+	db 1
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_5)
+	dw GearWildGrass_ROUTE_5 + 5
+GearWildName_ROUTE_5:
+	db "ROUTE 5@"
+
+GearWild_LANDMARK_ROUTE_6:
+	dw GearWildLandName_LANDMARK_ROUTE_6
+	db 1
+	dw GearWildMap_ROUTE_6
+GearWildLandName_LANDMARK_ROUTE_6:
+	db "ROUTE 6@"
+
+GearWildMap_ROUTE_6:
+	dw GearWildName_ROUTE_6
+	db 5
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_6)
+	dw GearWildGrass_ROUTE_6 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_6)
+	dw GearWildWater_ROUTE_6 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROUTE_6:
+	db "ROUTE 6@"
+
+GearWild_LANDMARK_VERMILION_CITY:
+	dw GearWildLandName_LANDMARK_VERMILION_CITY
+	db 2
+	dw GearWildMap_VERMILION_CITY
+	dw GearWildMap_VERMILION_PORT
+GearWildLandName_LANDMARK_VERMILION_CITY:
+	db "VERMILION CITY@"
+
+GearWildMap_VERMILION_CITY:
+	dw GearWildName_VERMILION_CITY
+	db 4
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_VERMILION_CITY)
+	dw GearWildWater_VERMILION_CITY + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_VERMILION_CITY:
+	db "OUTSIDE@"
+
+GearWildMap_VERMILION_PORT:
+	dw GearWildName_VERMILION_PORT
+	db 4
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_VERMILION_PORT)
+	dw GearWildWater_VERMILION_PORT + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_VERMILION_PORT:
+	db "PORT@"
+
+GearWild_LANDMARK_DIGLETTS_CAVE:
+	dw GearWildLandName_LANDMARK_DIGLETTS_CAVE
+	db 1
+	dw GearWildMap_DIGLETTS_CAVE
+GearWildLandName_LANDMARK_DIGLETTS_CAVE:
+	db "DIGLETTS CAVE@"
+
+GearWildMap_DIGLETTS_CAVE:
+	dw GearWildName_DIGLETTS_CAVE
+	db 4
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_DIGLETTS_CAVE)
+	dw GearWildGrass_DIGLETTS_CAVE + 5
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_DIGLETTS_CAVE:
+	db "DIGLETTS CAV@"
+
+GearWild_LANDMARK_ROUTE_7:
+	dw GearWildLandName_LANDMARK_ROUTE_7
+	db 1
+	dw GearWildMap_ROUTE_7
+GearWildLandName_LANDMARK_ROUTE_7:
+	db "ROUTE 7@"
+
+GearWildMap_ROUTE_7:
+	dw GearWildName_ROUTE_7
+	db 1
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_7)
+	dw GearWildGrass_ROUTE_7 + 5
+GearWildName_ROUTE_7:
+	db "ROUTE 7@"
+
+GearWild_LANDMARK_ROUTE_8:
+	dw GearWildLandName_LANDMARK_ROUTE_8
+	db 1
+	dw GearWildMap_ROUTE_8
+GearWildLandName_LANDMARK_ROUTE_8:
+	db "ROUTE 8@"
+
+GearWildMap_ROUTE_8:
+	dw GearWildName_ROUTE_8
+	db 1
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_8)
+	dw GearWildGrass_ROUTE_8 + 5
+GearWildName_ROUTE_8:
+	db "ROUTE 8@"
+
+GearWild_LANDMARK_ROUTE_9:
+	dw GearWildLandName_LANDMARK_ROUTE_9
+	db 1
+	dw GearWildMap_ROUTE_9
+GearWildLandName_LANDMARK_ROUTE_9:
+	db "ROUTE 9@"
+
+GearWildMap_ROUTE_9:
+	dw GearWildName_ROUTE_9
+	db 5
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_9)
+	dw GearWildGrass_ROUTE_9 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_9)
+	dw GearWildWater_ROUTE_9 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROUTE_9:
+	db "ROUTE 9@"
+
+GearWild_LANDMARK_ROCK_TUNNEL:
+	dw GearWildLandName_LANDMARK_ROCK_TUNNEL
+	db 2
+	dw GearWildMap_ROCK_TUNNEL_1F
+	dw GearWildMap_ROCK_TUNNEL_B1F
+GearWildLandName_LANDMARK_ROCK_TUNNEL:
+	db "ROCK TUNNEL@"
+
+GearWildMap_ROCK_TUNNEL_1F:
+	dw GearWildName_ROCK_TUNNEL_1F
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_ROCK_TUNNEL_1F)
+	dw GearWildGrass_ROCK_TUNNEL_1F + 5
+GearWildName_ROCK_TUNNEL_1F:
+	db "1F@"
+
+GearWildMap_ROCK_TUNNEL_B1F:
+	dw GearWildName_ROCK_TUNNEL_B1F
+	db 4
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_ROCK_TUNNEL_B1F)
+	dw GearWildGrass_ROCK_TUNNEL_B1F + 5
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROCK_TUNNEL_B1F:
+	db "B1F@"
+
+GearWild_LANDMARK_ROUTE_10:
+	dw GearWildLandName_LANDMARK_ROUTE_10
+	db 1
+	dw GearWildMap_ROUTE_10_NORTH
+GearWildLandName_LANDMARK_ROUTE_10:
+	db "ROUTE 10@"
+
+GearWildMap_ROUTE_10_NORTH:
+	dw GearWildName_ROUTE_10_NORTH
+	db 5
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_10_NORTH)
+	dw GearWildGrass_ROUTE_10_NORTH + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_10_NORTH)
+	dw GearWildWater_ROUTE_10_NORTH + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROUTE_10_NORTH:
+	db "NORTH@"
+
+GearWild_LANDMARK_CELADON_CITY:
+	dw GearWildLandName_LANDMARK_CELADON_CITY
+	db 1
+	dw GearWildMap_CELADON_CITY
+GearWildLandName_LANDMARK_CELADON_CITY:
+	db "CELADON CITY@"
+
+GearWildMap_CELADON_CITY:
+	dw GearWildName_CELADON_CITY
+	db 1
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_CELADON_CITY)
+	dw GearWildWater_CELADON_CITY + 3
+GearWildName_CELADON_CITY:
+	db "CELADON CITY@"
+
+GearWild_LANDMARK_ROUTE_11:
+	dw GearWildLandName_LANDMARK_ROUTE_11
+	db 1
+	dw GearWildMap_ROUTE_11
+GearWildLandName_LANDMARK_ROUTE_11:
+	db "ROUTE 11@"
+
+GearWildMap_ROUTE_11:
+	dw GearWildName_ROUTE_11
+	db 4
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_11)
+	dw GearWildGrass_ROUTE_11 + 5
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROUTE_11:
+	db "ROUTE 11@"
+
+GearWild_LANDMARK_ROUTE_12:
+	dw GearWildLandName_LANDMARK_ROUTE_12
+	db 1
+	dw GearWildMap_ROUTE_12
+GearWildLandName_LANDMARK_ROUTE_12:
+	db "ROUTE 12@"
+
+GearWildMap_ROUTE_12:
+	dw GearWildName_ROUTE_12
+	db 4
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_12)
+	dw GearWildWater_ROUTE_12 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_QWILFISH_NOSWARM - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_QWILFISH_NOSWARM - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_QWILFISH_NOSWARM - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROUTE_12:
+	db "ROUTE 12@"
+
+GearWild_LANDMARK_ROUTE_13:
+	dw GearWildLandName_LANDMARK_ROUTE_13
+	db 1
+	dw GearWildMap_ROUTE_13
+GearWildLandName_LANDMARK_ROUTE_13:
+	db "ROUTE 13@"
+
+GearWildMap_ROUTE_13:
+	dw GearWildName_ROUTE_13
+	db 5
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_13)
+	dw GearWildGrass_ROUTE_13 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_13)
+	dw GearWildWater_ROUTE_13 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_QWILFISH_NOSWARM - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_QWILFISH_NOSWARM - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_QWILFISH_NOSWARM - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROUTE_13:
+	db "ROUTE 13@"
+
+GearWild_LANDMARK_ROUTE_14:
+	dw GearWildLandName_LANDMARK_ROUTE_14
+	db 1
+	dw GearWildMap_ROUTE_14
+GearWildLandName_LANDMARK_ROUTE_14:
+	db "ROUTE 14@"
+
+GearWildMap_ROUTE_14:
+	dw GearWildName_ROUTE_14
+	db 1
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_14)
+	dw GearWildGrass_ROUTE_14 + 5
+GearWildName_ROUTE_14:
+	db "ROUTE 14@"
+
+GearWild_LANDMARK_ROUTE_15:
+	dw GearWildLandName_LANDMARK_ROUTE_15
+	db 1
+	dw GearWildMap_ROUTE_15
+GearWildLandName_LANDMARK_ROUTE_15:
+	db "ROUTE 15@"
+
+GearWildMap_ROUTE_15:
+	dw GearWildName_ROUTE_15
+	db 1
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_15)
+	dw GearWildGrass_ROUTE_15 + 5
+GearWildName_ROUTE_15:
+	db "ROUTE 15@"
+
+GearWild_LANDMARK_ROUTE_16:
+	dw GearWildLandName_LANDMARK_ROUTE_16
+	db 1
+	dw GearWildMap_ROUTE_16
+GearWildLandName_LANDMARK_ROUTE_16:
+	db "ROUTE 16@"
+
+GearWildMap_ROUTE_16:
+	dw GearWildName_ROUTE_16
+	db 4
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_16)
+	dw GearWildGrass_ROUTE_16 + 5
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROUTE_16:
+	db "ROUTE 16@"
+
+GearWild_LANDMARK_ROUTE_17:
+	dw GearWildLandName_LANDMARK_ROUTE_17
+	db 1
+	dw GearWildMap_ROUTE_17
+GearWildLandName_LANDMARK_ROUTE_17:
+	db "ROUTE 17@"
+
+GearWildMap_ROUTE_17:
+	dw GearWildName_ROUTE_17
+	db 1
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_17)
+	dw GearWildGrass_ROUTE_17 + 5
+GearWildName_ROUTE_17:
+	db "ROUTE 17@"
+
+GearWild_LANDMARK_ROUTE_18:
+	dw GearWildLandName_LANDMARK_ROUTE_18
+	db 1
+	dw GearWildMap_ROUTE_18
+GearWildLandName_LANDMARK_ROUTE_18:
+	db "ROUTE 18@"
+
+GearWildMap_ROUTE_18:
+	dw GearWildName_ROUTE_18
+	db 1
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_18)
+	dw GearWildGrass_ROUTE_18 + 5
+GearWildName_ROUTE_18:
+	db "ROUTE 18@"
+
+GearWild_LANDMARK_FUCHSIA_CITY:
+	dw GearWildLandName_LANDMARK_FUCHSIA_CITY
+	db 1
+	dw GearWildMap_FUCHSIA_CITY
+GearWildLandName_LANDMARK_FUCHSIA_CITY:
+	db "FUCHSIA CITY@"
+
+GearWildMap_FUCHSIA_CITY:
+	dw GearWildName_FUCHSIA_CITY
+	db 4
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_FUCHSIA_CITY)
+	dw GearWildWater_FUCHSIA_CITY + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_FUCHSIA_CITY:
+	db "FUCHSIA CITY@"
+
+GearWild_LANDMARK_ROUTE_19:
+	dw GearWildLandName_LANDMARK_ROUTE_19
+	db 1
+	dw GearWildMap_ROUTE_19
+GearWildLandName_LANDMARK_ROUTE_19:
+	db "ROUTE 19@"
+
+GearWildMap_ROUTE_19:
+	dw GearWildName_ROUTE_19
+	db 4
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_19)
+	dw GearWildWater_ROUTE_19 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_SHORE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROUTE_19:
+	db "ROUTE 19@"
+
+GearWild_LANDMARK_ROUTE_20:
+	dw GearWildLandName_LANDMARK_ROUTE_20
+	db 1
+	dw GearWildMap_ROUTE_20
+GearWildLandName_LANDMARK_ROUTE_20:
+	db "ROUTE 20@"
+
+GearWildMap_ROUTE_20:
+	dw GearWildName_ROUTE_20
+	db 4
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_20)
+	dw GearWildWater_ROUTE_20 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROUTE_20:
+	db "ROUTE 20@"
+
+GearWild_LANDMARK_CINNABAR_ISLAND:
+	dw GearWildLandName_LANDMARK_CINNABAR_ISLAND
+	db 1
+	dw GearWildMap_CINNABAR_ISLAND
+GearWildLandName_LANDMARK_CINNABAR_ISLAND:
+	db "CINNABAR ISLAND@"
+
+GearWildMap_CINNABAR_ISLAND:
+	dw GearWildName_CINNABAR_ISLAND
+	db 4
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_CINNABAR_ISLAND)
+	dw GearWildWater_CINNABAR_ISLAND + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_CINNABAR_ISLAND:
+	db "CINNABAR ISL@"
+
+GearWild_LANDMARK_ROUTE_21:
+	dw GearWildLandName_LANDMARK_ROUTE_21
+	db 1
+	dw GearWildMap_ROUTE_21
+GearWildLandName_LANDMARK_ROUTE_21:
+	db "ROUTE 21@"
+
+GearWildMap_ROUTE_21:
+	dw GearWildName_ROUTE_21
+	db 5
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_21)
+	dw GearWildGrass_ROUTE_21 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_21)
+	dw GearWildWater_ROUTE_21 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROUTE_21:
+	db "ROUTE 21@"
+
+GearWild_LANDMARK_ROUTE_22:
+	dw GearWildLandName_LANDMARK_ROUTE_22
+	db 1
+	dw GearWildMap_ROUTE_22
+GearWildLandName_LANDMARK_ROUTE_22:
+	db "ROUTE 22@"
+
+GearWildMap_ROUTE_22:
+	dw GearWildName_ROUTE_22
+	db 5
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_22)
+	dw GearWildGrass_ROUTE_22 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_22)
+	dw GearWildWater_ROUTE_22 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_ROUTE_22:
+	db "ROUTE 22@"
+
+GearWild_LANDMARK_VICTORY_ROAD:
+	dw GearWildLandName_LANDMARK_VICTORY_ROAD
+	db 1
+	dw GearWildMap_VICTORY_ROAD
+GearWildLandName_LANDMARK_VICTORY_ROAD:
+	db "VICTORY ROAD@"
+
+GearWildMap_VICTORY_ROAD:
+	dw GearWildName_VICTORY_ROAD
+	db 1
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_VICTORY_ROAD)
+	dw GearWildGrass_VICTORY_ROAD + 5
+GearWildName_VICTORY_ROAD:
+	db "VICTORY ROAD@"
+
+GearWild_LANDMARK_ROUTE_26:
+	dw GearWildLandName_LANDMARK_ROUTE_26
+	db 1
+	dw GearWildMap_ROUTE_26
+GearWildLandName_LANDMARK_ROUTE_26:
+	db "ROUTE 26@"
+
+GearWildMap_ROUTE_26:
+	dw GearWildName_ROUTE_26
+	db 7
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_26)
+	dw GearWildGrass_ROUTE_26 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_26)
+	dw GearWildWater_ROUTE_26 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Kanto)
+	dw TreeMonSet_Kanto
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Kanto)
+	dw TreeMonSet_Kanto.Rare
+GearWildName_ROUTE_26:
+	db "ROUTE 26@"
+
+GearWild_LANDMARK_ROUTE_27:
+	dw GearWildLandName_LANDMARK_ROUTE_27
+	db 1
+	dw GearWildMap_ROUTE_27
+GearWildLandName_LANDMARK_ROUTE_27:
+	db "ROUTE 27@"
+
+GearWildMap_ROUTE_27:
+	dw GearWildName_ROUTE_27
+	db 7
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_27)
+	dw GearWildGrass_ROUTE_27 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_27)
+	dw GearWildWater_ROUTE_27 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_OCEAN - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Kanto)
+	dw TreeMonSet_Kanto
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Kanto)
+	dw TreeMonSet_Kanto.Rare
+GearWildName_ROUTE_27:
+	db "ROUTE 27@"
+
+GearWild_LANDMARK_TOHJO_FALLS:
+	dw GearWildLandName_LANDMARK_TOHJO_FALLS
+	db 1
+	dw GearWildMap_TOHJO_FALLS
+GearWildLandName_LANDMARK_TOHJO_FALLS:
+	db "TOHJO FALLS@"
+
+GearWildMap_TOHJO_FALLS:
+	dw GearWildName_TOHJO_FALLS
+	db 5
+	db GEAR_WILD_CAVE
+	db BANK(GearWildGrass_TOHJO_FALLS)
+	dw GearWildGrass_TOHJO_FALLS + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_TOHJO_FALLS)
+	dw GearWildWater_TOHJO_FALLS + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_LAKE - 1) * FISHGROUP_DATA_LENGTH + 5
+GearWildName_TOHJO_FALLS:
+	db "TOHJO FALLS@"
+
+GearWild_LANDMARK_ROUTE_28:
+	dw GearWildLandName_LANDMARK_ROUTE_28
+	db 1
+	dw GearWildMap_ROUTE_28
+GearWildLandName_LANDMARK_ROUTE_28:
+	db "ROUTE 28@"
+
+GearWildMap_ROUTE_28:
+	dw GearWildName_ROUTE_28
+	db 7
+	db GEAR_WILD_WALK
+	db BANK(GearWildGrass_ROUTE_28)
+	dw GearWildGrass_ROUTE_28 + 5
+	db GEAR_WILD_SURF
+	db BANK(GearWildWater_ROUTE_28)
+	dw GearWildWater_ROUTE_28 + 3
+	db GEAR_WILD_OLD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 1
+	db GEAR_WILD_GOOD_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 3
+	db GEAR_WILD_SUPER_ROD
+	db BANK(FishGroups)
+	dw FishGroups + (FISHGROUP_POND - 1) * FISHGROUP_DATA_LENGTH + 5
+	db GEAR_WILD_HEADBUTT_COMMON
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town
+	db GEAR_WILD_HEADBUTT_RARE
+	db BANK(TreeMonSet_Town)
+	dw TreeMonSet_Town.Rare
+GearWildName_ROUTE_28:
+	db "ROUTE 28@"

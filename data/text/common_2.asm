@@ -51,30 +51,17 @@ _NameRaterFinishedText::
 	line "name than before!"
 
 	para "Well done!"
-	done
+	prompt
 
 _NameRaterComeAgainText::
 	text "OK, then. Come"
 	line "again sometime."
 	done
 
-_NameRaterPerfectNameText::
-	text "Hm… @"
-	text_ram wStringBuffer1
-	text "?"
-	line "What a great name!"
-	cont "It's perfect."
-
-	para "Treat @"
-	text_ram wStringBuffer1
-	text_start
-	line "with loving care."
-	done
-
 _NameRaterEggText::
 	text "Whoa… That's just"
 	line "an EGG."
-	done
+	prompt
 
 _NameRaterSameNameText::
 	text "It might look the"
@@ -84,7 +71,7 @@ _NameRaterSameNameText::
 	line "is much better!"
 
 	para "Well done!"
-	done
+	prompt
 
 _NameRaterNamedText::
 	text "All right. This"

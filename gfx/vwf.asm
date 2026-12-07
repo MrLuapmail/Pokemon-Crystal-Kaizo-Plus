@@ -77,7 +77,7 @@ VWFWidths:
 	db 1 ; $ca unused
 	db 1 ; $cb unused
 	db 1 ; $cc unused
-	db 1 ; $cd unused
+	db 5 ; $cd "<PERCENT>"
 	db 1 ; $ce unused
 	db 1 ; $cf unused
 	db 6 ; $d0 "'d"
@@ -87,7 +87,7 @@ VWFWidths:
 	db 6 ; $d4 "'s"
 	db 5 ; $d5 "'t"
 	db 6 ; $d6 "'v"
-	db 5 ; $d7 "%"
+	db 1 ; $d7 unused
 	db 1 ; $d8 unused
 	db 1 ; $d9 unused
 	db 1 ; $da unused
@@ -114,7 +114,7 @@ VWFWidths:
 	db 6 ; $ef "♂"
 	db 6 ; $f0 "¥"
 	db 4 ; $f1 "×"
-	db 2 ; $f2 "."
+	db 8 ; $f2 "…"
 	db 4 ; $f3 "/"
 	db 3 ; $f4 ","
 	db 6 ; $f5 "♀"
