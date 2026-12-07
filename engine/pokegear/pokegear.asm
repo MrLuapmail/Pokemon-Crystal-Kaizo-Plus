@@ -720,6 +720,9 @@ PokegearMap_JohtoMap:
 	ld d, LANDMARK_SILVER_CAVE
 	ld e, LANDMARK_NEW_BARK_TOWN
 PokegearMap_ContinueMap:
+	ldh a, [hJoyPressed]
+	and A_BUTTON
+	jp nz, PokegearMap_OpenWildViewer
 	ld hl, hJoyLast
 	ld a, [hl]
 	and B_BUTTON
@@ -803,6 +806,27 @@ PokegearMap_ContinueMap:
 	ld a, [wPokegearMapCursorLandmark]
 	call PokegearMap_UpdateCursorPosition
 	ret
+
+PokegearMap_OpenWildViewer:
+	farcall GearWildViewer
+	ret nc
+	call DisableLCD
+	call Pokegear_LoadGFX
+	call LoadFontsExtra
+	ld a, LCDC_DEFAULT
+	ldh [rLCDC], a
+	ld a, [wPokegearMapRegion]
+	xor 1
+	ld [wPokegearMapRegion], a
+	call InitPokegearTilemap
+	ld b, SCGB_POKEGEAR_PALS
+	call GetSGBLayout
+	call SetPalettes
+	ldh a, [hCGB]
+	and a
+	ret z
+	ld a, %11100100
+	jp DmgToCgbObjPal0
 
 PokegearMap_InitPlayerIcon:
 	push af

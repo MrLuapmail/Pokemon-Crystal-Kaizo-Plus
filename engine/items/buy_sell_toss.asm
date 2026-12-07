@@ -32,6 +32,10 @@ CalculateMaximumQuantity:
 	ld a, b
 	jr nc, .loop
 .done
+	and a
+	jr nz, .store_quantity
+	inc a
+.store_quantity
 	ld [wItemQuantity], a
 	ret
 

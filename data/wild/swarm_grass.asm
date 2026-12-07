@@ -3,6 +3,7 @@
 SwarmGrassWildMons:
 
 ; Dunsparce swarm
+GearWildSwarm_DARK_CAVE_VIOLET_ENTRANCE:
 	map_id DARK_CAVE_VIOLET_ENTRANCE
 	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
 	; morn
@@ -31,6 +32,7 @@ SwarmGrassWildMons:
 	db 4, DUNSPARCE
 
 ; Yanma swarm
+GearWildSwarm_ROUTE_35:
 	map_id ROUTE_35
 	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
 	; morn

@@ -303,6 +303,7 @@ PokeBallEffect:
 	srl b
 	rr c
 
+.scale_max_hp
 	ld a, d
 	and a
 	jr z, .check_cur_low
@@ -310,6 +311,7 @@ PokeBallEffect:
 	rr e
 	srl b
 	rr c
+	jr .scale_max_hp
 .check_cur_low
 	ld a, c
 	and a

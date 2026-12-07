@@ -1490,7 +1490,13 @@ wEnemyHPPal:: db
 wHPPals:: ds PARTY_LENGTH
 wCurHPPal:: db
 
-	ds 7
+; Pokégear wild encounters
+wGearWildLandPtr:: dw
+wGearWildFloor:: db
+wGearWildMethod:: db
+wGearWildTime:: db
+wGearWildBank:: db
+wGearWildPrevious:: db
 
 wSGBPals:: ds 48
 
@@ -1686,7 +1692,15 @@ wWhichIndexSet:: db
 wScrollingMenuCursorPosition:: db
 wWindowStackSize:: db
 
-	ds 8
+; Pokégear wild encounter display
+wGearWildRowsLeft:: db
+wGearWildRow:: db
+wGearWildSpecies:: db
+wGearWildLevel:: db
+wGearWildPercent:: db
+wGearWildMethodType:: db
+wGearWildMaxLevel:: db
+	ds 1
 
 ; menu header
 wMenuHeader::
