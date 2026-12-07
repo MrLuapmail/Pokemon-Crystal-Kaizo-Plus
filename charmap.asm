@@ -123,6 +123,7 @@
 	charmap "└",         $be
 	charmap "┘",         $bf
 
+	charmap "<PERCENT>", $cd
 	charmap "′",         $ce
 	charmap "″",         $cf
 
@@ -133,7 +134,6 @@
 	charmap "'s",        $d4
 	charmap "'t",        $d5
 	charmap "'v",        $d6
-	charmap "<PERCENT>", $d7
 
 	charmap "■",         $d7
 	charmap "▲",         $d8
