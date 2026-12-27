@@ -125,6 +125,18 @@
 	charmap "└",         $be
 	charmap "┘",         $bf
 
+	charmap "<FRZ1>",    $c0
+	charmap "<FRZ2>",    $c1
+	charmap "<SLP1>",    $c2
+	charmap "<SLP2>",    $c3
+	charmap "<PAR1>",    $c4
+	charmap "<PAR2>",    $c5
+	charmap "<PSN1>",    $c6
+	charmap "<PSN2>",    $c7
+	charmap "<BRN1>",    $c8
+	charmap "<BRN2>",    $c9
+	charmap "<FNT1>",    $ca
+	charmap "<FNT2>",    $cb
 	charmap "<PERCENT>", $cd
 	charmap "′",         $ce
 	charmap "″",         $cf

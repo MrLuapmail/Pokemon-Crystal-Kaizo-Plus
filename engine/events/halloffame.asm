@@ -514,6 +514,8 @@ DisplayHOFMon:
 	call PrintNum
 	ret
 
+HOF_PLUS_TILE EQU $cc
+
 HOF_AnimatePlayerPic:
 	call ClearBGPalettes
 	hlcoord 0, 0
@@ -565,6 +567,10 @@ HOF_AnimatePlayerPic:
 	hlcoord 0, 12
 	lb bc, 4, 18
 	call Textbox
+	ld hl, vTiles0 tile HOF_PLUS_TILE
+	ld de, FrenchGermanFont + 100 * LEN_1BPP_TILE
+	lb bc, BANK(FrenchGermanFont), 1
+	call Get1bpp
 	hlcoord 31, 0
 	lb bc, 2, 7
 	call Textbox
@@ -610,4 +616,4 @@ HOF_AnimatePlayerPic:
 	db "CRYSTAL@"
 
 .Kaizo:
-	db "KAIZO+@"
+	db "KAIZO", HOF_PLUS_TILE, "@"
