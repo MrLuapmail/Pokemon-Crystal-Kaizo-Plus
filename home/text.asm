@@ -508,7 +508,7 @@ _ContText::
 _ContTextNoPause::
 	ld a, [wOptions]
 	and TEXT_DELAY_MASK
-	cp TEXT_DELAY_FAST
+	cp TEXT_DELAY_NONE
 	jr nz, .not_instant
 	ld c, 15
 	call DelayFrames
