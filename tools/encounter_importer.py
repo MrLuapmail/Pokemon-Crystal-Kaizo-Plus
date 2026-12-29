@@ -127,6 +127,8 @@ def main():
 		if not routes[route]['chances'][0]:
 			continue
 		lines = []
+		lines.append(f'GearWildGrass_{route}:')
+		lines.append('')
 		lines.append(f'\tdef_grass_wildmons {route}')
 		lines.append(f'\tdb {routes[route]["chances"][2]} percent, {routes[route]["chances"][0]} percent, {routes[route]["chances"][1]} percent ; encounter rates: morn/day/nite')
 		lines.append(f'\t; morn')
@@ -140,7 +142,7 @@ def main():
 			lines.append(f'\tdb {e[0]}, {e[1]}')
 		lines.append('\tend_grass_wildmons')
 		maps.append('\n'.join(lines))
-	out = '; Johto Pokémon in grass\n\nJohtoGrassWildMons:\n\n' + '\n\n'.join(maps) + '\n\n\tdb -1; end\n'
+	out = '; Johto Pokémon in grass\n\nJohtoGrassWildMons:\n' + '\n'.join(maps) + '\n\n\tdb -1; end\n'
 	path = 'johto_grass.asm'
 	if not output_to_local:
 		path = '../data/wild/' + path
@@ -155,6 +157,8 @@ def main():
 		if not routes[route]['chances'][0]:
 			continue
 		lines = []
+		lines.append(f'GearWildGrass_{route}:')
+		lines.append('')
 		lines.append(f'\tdef_grass_wildmons {route}')
 		lines.append(f'\tdb {routes[route]["chances"][2]} percent, {routes[route]["chances"][0]} percent, {routes[route]["chances"][1]} percent ; encounter rates: morn/day/nite')
 		lines.append(f'\t; morn')
@@ -168,7 +172,7 @@ def main():
 			lines.append(f'\tdb {e[0]}, {e[1]}')
 		lines.append('\tend_grass_wildmons')
 		maps.append('\n'.join(lines))
-	out = '; Kanto Pokémon in grass\n\nKantoGrassWildMons:\n\n' + '\n\n'.join(maps) + '\n\n\tdb -1; end\n'
+	out = '; Kanto Pokémon in grass\n\nKantoGrassWildMons:\n' + '\n'.join(maps) + '\n\n\tdb -1; end\n'
 	path = 'kanto_grass.asm'
 	if not output_to_local:
 		path = '../data/wild/' + path
@@ -184,13 +188,15 @@ def main():
 		if not routes[route]['chances'][3]:
 			continue
 		lines = []
+		lines.append(f'GearWildWater_{route}:')
+		lines.append('')
 		lines.append(f'\tdef_water_wildmons {route}')
 		lines.append(f'\tdb {routes[route]["chances"][3]} percent ; encounter rate')
 		for e in routes[route]['surf']:
 			lines.append(f'\tdb {e[0]}, {e[1]}')
 		lines.append('\tend_water_wildmons')
 		maps.append('\n'.join(lines))
-	out = '; Johto Pokémon in water\n\nJohtoWaterWildMons:\n\n' + '\n\n'.join(maps) + '\n\n\tdb -1; end\n'
+	out = '; Johto Pokémon in water\n\nJohtoWaterWildMons:\n' + '\n'.join(maps) + '\n\n\tdb -1; end\n'
 	path = 'johto_water.asm'
 	if not output_to_local:
 		path = '../data/wild/' + path
@@ -205,13 +211,15 @@ def main():
 		if not routes[route]['chances'][3]:
 			continue
 		lines = []
+		lines.append(f'GearWildWater_{route}:')
+		lines.append('')
 		lines.append(f'\tdef_water_wildmons {route}')
 		lines.append(f'\tdb {routes[route]["chances"][3]} percent ; encounter rate')
 		for e in routes[route]['surf']:
 			lines.append(f'\tdb {e[0]}, {e[1]}')
 		lines.append('\tend_water_wildmons')
 		maps.append('\n'.join(lines))
-	out = '; Kanto Pokémon in water\n\nKantoWaterWildMons:\n\n' + '\n\n'.join(maps) + '\n\n\tdb -1; end\n'
+	out = '; Kanto Pokémon in water\n\nKantoWaterWildMons:\n' + '\n'.join(maps) + '\n\n\tdb -1; end\n'
 	path = 'kanto_water.asm'
 	if not output_to_local:
 		path = '../data/wild/' + path
@@ -220,8 +228,12 @@ def main():
 
 	# Headbutt/Rock
 	names = [*headbutt_tables.keys(), *rocksmash_tables.keys()]
-	out = 'TreeMons:\n; entries correspond to TREEMON_SET_* constants\n\ttable_width 2, TreeMons\n'
-	out += '\n'.join(f'	dw TreeMonSet_{name}' for name in names)
+	out = 'TreeMons::\n; entries correspond to TREEMON_SET_* constants\n\ttable_width 2, TreeMons\n'
+	treemon_entries = [f'	dw TreeMonSet_{name}' for name in headbutt_tables]
+	# Pokégear/Pokédex: RockSmashMons marks where the Rock Smash sets start
+	treemon_entries += ['RockSmashMons::'] if rocksmash_tables else []
+	treemon_entries += [f'	dw TreeMonSet_{name}' for name in rocksmash_tables]
+	out += '\n'.join(treemon_entries)
 	out += '\n\tassert_table_length NUM_TREEMON_SETS\n\n; Two tables each (common, rare).\n; Structure:\n;	db  %, species, level'
 	headbutt_chances = ['50','15','10','10',' 5',' 5']
 	rock_chances = ['90','10']
@@ -229,7 +241,7 @@ def main():
 		out += f'\n\nTreeMonSet_{table}:\n; common\n'
 		for i in range(6):
 			out += f'\tdb {headbutt_chances[i]}, {headbutt_tables[table][i][1]}, {headbutt_tables[table][i][0]}\n'
-		out += '\tdb -1\n; rare\n'
+		out += '\tdb -1\n.Rare:\n; rare\n'
 		for i in range(6):
 			out += f'\tdb {headbutt_chances[i]}, {headbutt_tables[table][6+i][1]}, {headbutt_tables[table][6+i][0]}\n'
 		out += '\tdb -1'
@@ -257,11 +269,11 @@ def main():
 	with open(path, 'w') as f:
 		f.write(data)
 
-	out = 'treemon_map: MACRO\n	map_id \\1\n	db \\2 ; treemon set\nENDM\n\nTreeMonMaps:\n'
+	out = 'treemon_map: MACRO\n	map_id \\1\n	db \\2 ; treemon set\nENDM\n\nTreeMonMaps::\n'
 	for route in routes:
 		if routes[route]['headbutt']:
 			out += f'\ttreemon_map {route}, TREEMON_SET_{convert_data_name(routes[route]["headbutt"])}\n'
-	out += '\tdb -1\n\nRockMonMaps:\n'
+	out += '\tdb -1\n\nRockMonMaps::\n'
 	for route in routes:
 		if routes[route]['rock']:
 			out += f'\ttreemon_map {route}, TREEMON_SET_{convert_data_name(routes[route]["rock"])}\n'
@@ -275,7 +287,7 @@ def main():
 	# Fish
 	out = 'time_group EQUS "0," ; use the nth TimeFishGroups entry\n\nfishgroup: MACRO\n;'
 	out += ' chance, old rod, good rod, super rod\n\tdb \\1\n\tdw \\2, \\3, \\4\nENDM\n\n'
-	out += 'FishGroups:\n; entries correspond to FISHGROUP_* constants\n\ttable_width FISHGROUP_DATA_LENGTH, FishGroups'
+	out += 'FishGroups::\n; entries correspond to FISHGROUP_* constants\n\ttable_width FISHGROUP_DATA_LENGTH, FishGroups'
 	for name in fishing_tables:
 		out += f'\n\tfishgroup 50 percent + 1, .{name}_Old, .{name}_Good, .{name}_Super'
 	out += '\n	assert_table_length NUM_FISHGROUPS'
@@ -301,10 +313,11 @@ def main():
 				out += f'\n\tdb {chances[2][i-7]}, {fishing_tables[name][i]}'
 			else:
 				out += f'\n\tdb {chances[2][i-7]}, {fishing_tables[name][i][1]}, {fishing_tables[name][i][0]}'
-	out += '\n\nTimeFishGroups:\n\t;  day              nite'
+	out += '\n\nTimeFishGroups::\n\t;  day              nite'
 	for i, group in enumerate(fishing_time_groups):
 		out += f'\n\tdb {group[1]}, {group[0]}, {group[3]}, {group[2]} ; ({i})'
 	out += '\n'
+	out += fish_group_names_asm(list(fishing_tables))
 	path = 'fish.asm'
 	if not output_to_local:
 		path = '../data/wild/' + path
@@ -343,6 +356,102 @@ def main():
 
 	return routes
 
+
+
+# Names shown in the Pokégear/Pokédex for each fishing group.
+# Add an entry here when you add a new fishing group to the spreadsheet;
+# groups not listed fall back to their name in capitals (max 9 characters).
+FISH_GROUP_DISPLAY_NAMES = {
+	'Shore': 'SHORE',
+	'Ocean': 'OCEAN',
+	'Lake': 'LAKE',
+	'Pond': 'POND',
+	'Dratini': 'DRATINI',
+	'Qwilfish_Swarm': 'SWARM 1',
+	'Remoraid_Swarm': 'SWARM 2',
+	'Gyarados': 'GYARADOS',
+	'Dratini_2': 'DRATINI 2',
+	'WhirlIslands': 'WHIRL',
+	'Qwilfish': 'QWILFISH',
+	'Remoraid': 'REMORAID',
+	'Qwilfish_NoSwarm': 'QWILFISH2',
+}
+
+# Extra fishing data the Pokégear/Pokédex need (FishGroups_Names, GetMapsFishGroup).
+# Generated at the end of data/wild/fish.asm so the encounter screens keep building.
+FISH_GROUP_HELPERS_ASM = """
+GetFishGroupName:
+ ; given fishing group num in 'a'
+ ; return str ptr in 'de'
+	dec a
+	add a ; doubles the index since ptrs are 2 bytes
+	ld hl, FishGroups_Names
+	ld d, 0
+	ld e, a
+	add hl, de
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	ret
+
+GetMapsFishGroup::
+	dec d ; map num
+	dec e ; map group
+	push de
+	ld d, 0
+	; 'e' is the map group
+	ld hl, MapGroupPointers
+	add hl, de ; since ptrs are 2 bytes, double the index
+	add hl, de
+	ld a, BANK(MapGroupPointers)
+	call GetFarWord
+	pop de
+	ld a, d ; map num becomes the index, do the same as map group
+	ld bc, MAP_LENGTH
+	; hl is pointing to map group ptr
+	call AddNTimes ;  Add bc * a to hl.
+	; fish group is the very last byte in the entry
+	ld bc, MAP_LENGTH - 1
+	add hl, bc
+	ld a, BANK(MapGroupPointers)
+	call GetFarByte
+	; ld a, [hl] ; fishing group
+	cp FISHGROUP_NONE
+	jr z, .fishgroup_none
+	call GetFishGroupName
+	; ptr to fishgroup name is in de
+	ret
+.fishgroup_none
+	xor a
+	ld d, a
+	ld e, a
+	ret
+
+ ; GetNextMapName_FishGroup:
+ ; given: Fish group
+ ; given: page number + num already printed
+ ; calculate the map number of next map entry with that fishing group
+ ; get map name based on map index
+ ; return: map name ptr in 'de'
+"""
+
+def fish_group_names_asm(group_names):
+	out = '\nFishGroups_Names::\n\ttable_width 2, FishGroups_Names\n'
+	for i in range(len(group_names)):
+		out += f'\tdw Group{i+1}_Name\n'
+	out += f'\tassert_table_length NUM_FISHGROUPS ; ({len(group_names)}, NONE is not included in the count)\n\n'
+	for i, name in enumerate(group_names):
+		display = FISH_GROUP_DISPLAY_NAMES.get(name)
+		if display is None:
+			display = name.upper().replace('_', ' ')[:9]
+			print(f'Fishing group {name} has no Pokégear name; using "{display}" (edit FISH_GROUP_DISPLAY_NAMES to change it)')
+		out += f'Group{i+1}_Name:\n\tdb " {display}@"\n'
+		# keep the original notes on the two names that had to be shortened
+		if name == 'Dratini_2':
+			out += '\t; db " DRATINI 2@"\n'
+		if name == 'Qwilfish_NoSwarm':
+			out += '\t; db " QWILFISH 2@"\n'
+	return out + FISH_GROUP_HELPERS_ASM
 
 
 if __name__ == '__main__':

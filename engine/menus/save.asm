@@ -551,6 +551,7 @@ TryLoadSaveFile:
 	jr nz, .backup
 	call LoadPlayerData
 	call LoadPokemonData
+	call InitEmptyBerryPocket
 	; If a mid-save was aborted but main save data is good, finish it.
 	call WasMidSaveAborted
 	call z, WriteBackupSave
@@ -569,6 +570,7 @@ TryLoadSaveFile:
 	jr nz, .corrupt
 	call LoadBackupPlayerData
 	call LoadBackupPokemonData
+	call InitEmptyBerryPocket
 	farcall RestorePartyMonMail
 	farcall RestoreMobileEventIndex
 	farcall RestoreMysteryGift
@@ -588,6 +590,15 @@ TryLoadSaveFile:
 	pop af
 	ld [wOptions], a
 	scf
+	ret
+
+InitEmptyBerryPocket:
+; Saves from before the Berry Pocket have zeros here instead of an empty list.
+	ld a, [wNumBerries]
+	and a
+	ret nz
+	dec a ; -1, the list terminator
+	ld [wBerries], a
 	ret
 
 TryLoadSaveData:
