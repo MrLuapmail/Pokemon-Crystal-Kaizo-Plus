@@ -2309,7 +2309,6 @@ wItemsPocketCursor::    db
 wKeyItemsPocketCursor:: db
 wBallsPocketCursor::    db
 wTMHMPocketCursor::     db
-wBerryPocketCursor::    db
 
 wPCItemsScrollPosition::        db
 	ds 1
@@ -2317,7 +2316,6 @@ wItemsPocketScrollPosition::    db
 wKeyItemsPocketScrollPosition:: db
 wBallsPocketScrollPosition::    db
 wTMHMPocketScrollPosition::     db
-wBerryPocketScrollPosition::    db
 
 wSwitchMon::
 wSwitchItem::
@@ -2980,12 +2978,15 @@ endr
 
 wCmdQueue:: ds CMDQUEUE_CAPACITY * CMDQUEUE_ENTRY_SIZE
 
-; The Berry Pocket uses 36 of the 40 bytes that were unused here in regular CK+.
-; Keep this block at exactly 40 bytes: save-reading tools rely on everything
-; after it staying at the same position in the save file.
+; The Berry Pocket uses 38 of the 40 bytes that were unused here in regular CK+.
+; Keep this block at exactly 40 bytes, and don't add variables before it without
+; removing as many unused bytes. Save-reading tools and scripts that read live
+; memory (like Vs. Recorder) rely on everything staying at the same address.
 wNumBerries:: db
 wBerries:: ds MAX_BERRIES * 2 + 1
-	ds 40 - (MAX_BERRIES * 2 + 2)
+wBerryPocketCursor:: db
+wBerryPocketScrollPosition:: db
+	ds 40 - (MAX_BERRIES * 2 + 4)
 
 wMapObjects::
 wPlayerObject:: map_object wPlayer ; player is map object 0
