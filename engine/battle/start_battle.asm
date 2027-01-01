@@ -29,7 +29,7 @@ FindFirstAliveMonAndStartBattle:
 	jr nz, .loop
 
 .okay
-	ld de, MON_LEVEL - MON_HP
+	ld de, MON_LEVEL - MON_HP - 1
 	add hl, de
 	ld a, [hl]
 	ld [wBattleMonLevel], a
