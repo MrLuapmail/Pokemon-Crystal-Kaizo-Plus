@@ -32,6 +32,7 @@ _Option:
 	push bc
 	xor a
 	ldh [hJoyLast], a
+	ldh [hJoyPressed], a
 	call GetOptionPointer
 	pop bc
 	ld hl, wJumptableIndex
